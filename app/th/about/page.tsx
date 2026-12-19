@@ -5,19 +5,16 @@ import {
   ArrowRight,
   Clock3,
   Mail,
-  MapPin,
-  MessageCircle,
+  MapPin,
   Phone,
   Scale,
-  ShieldCheck,
-  Award,
-  BookOpen,
-  Briefcase,
-  History,
+  ShieldCheck,
+  Briefcase,
   Handshake,
   Target,
 } from 'lucide-react'
 import { Container } from '@/components/container'
+import { LineIcon } from '@/components/icons/brand-icons'
 import { CTASection } from '@/components/cta-section'
 import { OfficeStats } from '@/components/office-stats'
 import { PageHero } from '@/components/page-hero'
@@ -57,9 +54,9 @@ const contactItems = [
     label: 'โทรศัพท์', 
     value: officeContact.phones[0], 
     href: `tel:${officeContact.phones[0].replace(/-/g, '')}`,
-    subValue: officeContact.phones[1]
+    subValue: officeContact.phones.slice(1).join(", ")
   },
-  { icon: MessageCircle, label: 'LINE ID', value: officeContact.line, href: officeContact.lineUrl, subValue: undefined },
+  { icon: LineIcon, label: 'LINE ID', value: officeContact.line, href: officeContact.lineUrl, subValue: undefined },
   { icon: Mail, label: 'อีเมลสำนักงาน', value: officeContact.email, href: `mailto:${officeContact.email}`, subValue: undefined },
   { icon: Clock3, label: 'เวลาทำการ', value: officeContact.hours, href: undefined, subValue: undefined },
 ] as const
@@ -78,7 +75,7 @@ export default function AboutPage() {
       <section className="py-20 md:py-32">
         <Container className="grid items-center gap-16 lg:grid-cols-2">
           <div data-motion-portrait="" className="relative">
-            <div className="relative z-10 overflow-hidden rounded-[2.5rem] border-8 border-white bg-primary shadow-2xl">
+            <div className="relative z-10 overflow-hidden rounded-2xl border-8 border-white bg-primary shadow-card">
               <div className="aspect-[4/5] relative">
                 <Image
                   src="/law-office-hero.webp"
@@ -91,25 +88,16 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-10 text-white">
-                  <div className="inline-block rounded-full bg-gold/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold mb-4">
-                    Established 2007
-                  </div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-gold-on-dark">Established 2007</p>
                   <h3 className="font-serif text-3xl font-bold leading-tight">
                     พ.ศ. {officeInfo.establishedYear}
                   </h3>
                 </div>
               </div>
             </div>
-            {/* Decorative elements */}
-            <div className="absolute -top-10 -right-10 -z-10 size-72 rounded-full bg-gold/5 blur-3xl" />
-            <div className="absolute -bottom-10 -left-10 -z-10 size-72 rounded-full bg-primary/5 blur-3xl" />
           </div>
 
           <div data-motion-reveal="">
-            <div className="flex items-center gap-3 mb-6">
-              <History className="size-5 text-gold" />
-              <span className="text-sm font-bold uppercase tracking-widest text-gold">ประวัติความเป็นมา</span>
-            </div>
             <h2 className="font-serif text-4xl font-bold text-primary md:text-5xl leading-tight">
               ให้บริการด้านกฎหมายด้วยความเที่ยงธรรมและเป็นระบบ
             </h2>
@@ -134,15 +122,11 @@ export default function AboutPage() {
 
       {/* 3. Head Lawyer Feature */}
       <section className="bg-primary py-24 md:py-32 text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 size-96 translate-x-1/3 -translate-y-1/3 rounded-full bg-gold/10 blur-[100px]" />
-        <div className="absolute bottom-0 left-0 size-96 -translate-x-1/3 translate-y-1/3 rounded-full bg-white/5 blur-[100px]" />
         
         <Container className="relative z-10">
           <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.2fr]">
             <div data-motion-reveal="">
-              <div className="inline-block rounded-full bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold mb-6">
-                {officeInfo.headLawyerTitle}
-              </div>
+              <p className="mb-3 text-sm font-semibold text-gold-on-dark">{officeInfo.headLawyerTitle}</p>
               <h2 className="font-serif text-4xl font-bold md:text-5xl lg:text-6xl">
                 {headLawyer.name}
               </h2>
@@ -152,13 +136,10 @@ export default function AboutPage() {
               
               <div className="mt-12 space-y-10">
                 <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <Award className="size-6 text-gold" />
-                    <h3 className="font-serif text-2xl font-bold text-gold">ความเชี่ยวชาญพิเศษ</h3>
-                  </div>
+                  <h3 className="mb-5 font-serif text-2xl font-bold text-gold-on-dark">ความเชี่ยวชาญพิเศษ</h3>
                   <div className="flex flex-wrap gap-3">
                     {headLawyer.expertise?.map((exp) => (
-                      <span key={exp} className="rounded-xl bg-white/5 px-5 py-3 text-sm border border-white/10 backdrop-blur-sm transition-colors hover:bg-white/10">
+                      <span key={exp} className="rounded-lg border border-white/15 px-4 py-2 text-sm text-primary-foreground/90">
                         {exp}
                       </span>
                     ))}
@@ -166,14 +147,11 @@ export default function AboutPage() {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <BookOpen className="size-6 text-gold" />
-                    <h3 className="font-serif text-2xl font-bold text-gold">ประวัติการศึกษา</h3>
-                  </div>
+                  <h3 className="mb-5 font-serif text-2xl font-bold text-gold-on-dark">ประวัติการศึกษา</h3>
                   <ul className="space-y-4">
                     {headLawyer.education?.map((edu, idx) => (
                       <li key={idx} className="flex gap-4 text-white/80 leading-relaxed text-lg">
-                        <div className="size-2 rounded-full bg-gold mt-2.5 shrink-0" />
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-on-dark" aria-hidden="true" />
                         {edu.degree}
                       </li>
                     ))}
@@ -183,7 +161,7 @@ export default function AboutPage() {
             </div>
 
             <div data-motion-portrait="" className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[3rem] border border-white/10 bg-white/5 shadow-2xl">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-card">
                 <Image
                   src={headLawyer.image || '/staff/kasem-chimphli.svg'}
                   alt={headLawyer.name}
@@ -191,8 +169,8 @@ export default function AboutPage() {
                   className="object-contain p-8 md:p-12"
                 />
               </div>
-              <div className="absolute -bottom-8 left-4 md:left-8 rounded-3xl bg-gold p-8 md:p-10 text-primary shadow-2xl max-w-xs">
-                <Scale className="size-12 mb-6" />
+              <div className="absolute -bottom-8 left-4 md:left-8 rounded-2xl bg-gold p-8 md:p-10 text-primary shadow-card max-w-xs">
+                <Scale className="size-12 mb-6" aria-hidden="true" />
                 <p className="font-serif text-2xl font-bold leading-tight italic">
                   &quot;ยึดมั่นความเที่ยงธรรม รักษาความลับลูกความ&quot;
                 </p>
@@ -205,22 +183,18 @@ export default function AboutPage() {
       {/* 4. Office Contact Block */}
       <section className="py-24 md:py-32 bg-secondary/10">
         <Container>
-          <div className="flex flex-col items-center text-center mb-20">
-            <span className="text-sm font-bold uppercase tracking-widest text-gold mb-4">Communication</span>
-            <h2 className="font-serif text-4xl font-bold text-primary md:text-5xl">ติดต่อสำนักงาน</h2>
-            <div className="mt-8 h-1 w-20 bg-gold" />
-          </div>
+          <div className="mb-14 text-center"><h2 className="font-serif text-4xl font-bold text-primary md:text-5xl">ติดต่อสำนักงาน</h2></div>
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {contactItems.map((item) => {
               const content = (
                 <>
-                  <div className="mb-8 flex size-20 items-center justify-center rounded-3xl bg-primary/5 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-gold group-hover:scale-110">
-                    <item.icon className="size-10" aria-hidden="true" />
+                  <div className="mb-5 flex size-10 items-center justify-center rounded-lg bg-secondary text-primary">
+                    <item.icon className="size-5" aria-hidden="true" />
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">{item.label}</p>
-                  <p className="font-serif text-xl font-bold text-primary group-hover:text-gold transition-colors">{item.value}</p>
-                  {item.subValue && <p className="font-serif text-lg font-bold text-primary/60 mt-1">{item.subValue}</p>}
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">{item.label}</p>
+                  <p className="break-all font-serif text-lg font-bold text-primary transition-colors group-hover:text-gold-ink">{item.value}</p>
+                  {item.subValue && <p className="mt-1 font-serif text-base font-bold text-muted-foreground">{item.subValue}</p>}
                 </>
               )
 
@@ -230,14 +204,14 @@ export default function AboutPage() {
                   href={item.href} 
                   target={item.href.startsWith('http') ? '_blank' : undefined} 
                   rel="noreferrer"
-                  className="group relative flex flex-col items-center rounded-[2.5rem] border border-border bg-white p-10 text-center transition-all hover:-translate-y-2 hover:border-gold hover:shadow-2xl"
+                  className="group relative flex flex-col items-start rounded-xl border border-border bg-card p-6 shadow-card transition-colors hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {content}
                 </a>
               ) : (
                 <div 
                   key={item.label}
-                  className="group relative flex flex-col items-center rounded-[2.5rem] border border-border bg-white p-10 text-center shadow-sm"
+                  className="group relative flex flex-col items-start rounded-xl border border-border bg-card p-6 shadow-card"
                 >
                   {content}
                 </div>
@@ -246,15 +220,15 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-16 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-            <div className="flex flex-col justify-center rounded-[3rem] bg-white border border-border p-10 md:p-16 shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-12 opacity-5">
-                <MapPin className="size-48" />
+            <div className="relative flex flex-col justify-center overflow-hidden rounded-2xl border border-border bg-card p-8 shadow-card md:p-10">
+              <div className="absolute right-0 top-0 p-8 opacity-[0.04]" aria-hidden="true">
+                <MapPin className="size-40" strokeWidth={1} aria-hidden="true" />
               </div>
               <div className="relative z-10">
-                <div className="flex size-16 items-center justify-center rounded-2xl bg-primary text-gold mb-8">
-                  <MapPin className="size-8" />
+                <div className="mb-6 flex items-center gap-3">
+                  <MapPin className="size-5 text-gold-ink" aria-hidden="true" />
+                  <h3 className="font-serif text-3xl font-bold text-primary">ที่อยู่สำนักงาน</h3>
                 </div>
-                <h3 className="font-serif text-3xl font-bold text-primary mb-6">ที่อยู่สำนักงาน</h3>
                 <p className="text-xl leading-relaxed text-muted-foreground mb-12 max-w-xl">
                   {officeContact.address}
                 </p>
@@ -263,36 +237,30 @@ export default function AboutPage() {
                     href={officeContact.mapUrl} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="inline-flex items-center gap-3 rounded-2xl bg-primary px-10 py-5 text-sm font-bold text-white transition-all hover:bg-primary-dark hover:shadow-lg active:scale-95"
+                    className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                   >
                     เปิดใน Google Maps
-                    <ArrowRight className="size-5" />
+                    <ArrowRight className="size-5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
             </div>
-            <div className="rounded-[3rem] bg-primary p-10 md:p-16 text-white shadow-xl flex flex-col justify-center">
+            <div className="flex flex-col justify-center rounded-2xl bg-primary p-8 text-white md:p-10">
               <h3 className="font-serif text-3xl font-bold text-gold mb-8">การนัดหมาย</h3>
               <p className="leading-relaxed text-lg text-white/80 mb-10">
                 เพื่อให้การวิเคราะห์คดีมีความละเอียดรอบคอบ กรุณานัดหมายล่วงหน้าก่อนเข้าพบ
               </p>
               <ul className="space-y-6">
                 <li className="flex gap-4 items-start">
-                  <div className="size-6 rounded-full bg-gold/20 flex items-center justify-center shrink-0 mt-1">
-                    <div className="size-2 rounded-full bg-gold" />
-                  </div>
+                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-on-dark" aria-hidden="true" />
                   <span className="text-white/90">ปรึกษาปัญหาเบื้องต้นผ่านโทรศัพท์หรือ LINE</span>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="size-6 rounded-full bg-gold/20 flex items-center justify-center shrink-0 mt-1">
-                    <div className="size-2 rounded-full bg-gold" />
-                  </div>
+                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-on-dark" aria-hidden="true" />
                   <span className="text-white/90">เตรียมเอกสารที่เกี่ยวข้องให้ครบถ้วน</span>
                 </li>
                 <li className="flex gap-4 items-start">
-                  <div className="size-6 rounded-full bg-gold/20 flex items-center justify-center shrink-0 mt-1">
-                    <div className="size-2 rounded-full bg-gold" />
-                  </div>
+                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold-on-dark" aria-hidden="true" />
                   <span className="text-white/90">รับฟังการวิเคราะห์อย่างตรงไปตรงมา</span>
                 </li>
               </ul>
@@ -302,20 +270,19 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Vision / Mission / Values */}
-      <section className="py-24 md:py-32 relative overflow-hidden bg-white">
+      <section className="py-24 md:py-32 relative overflow-hidden bg-card">
         <Container>
-          <div className="flex flex-col items-center text-center mb-20">
-            <span className="text-sm font-bold uppercase tracking-widest text-gold mb-4">Our Principles</span>
+          <div className="mb-14 text-center">
             <h2 className="font-serif text-4xl font-bold text-primary md:text-5xl">วิสัยทัศน์และพันธกิจ</h2>
           </div>
 
           <div className="grid gap-10 md:grid-cols-3">
             {values.map((value) => (
-              <div key={value.title} className="flex flex-col items-center text-center rounded-[2.5rem] bg-ivory/30 p-12 border border-border/50 transition-all hover:bg-white hover:shadow-2xl hover:border-gold/20">
-                <div className="mb-10 flex size-24 items-center justify-center rounded-full bg-gold/10 text-gold-ink">
-                  <value.icon className="size-12" />
+              <div key={value.title} className="border-t border-border pt-6">
+                <div className="mb-4 flex items-center gap-3">
+                  <value.icon className="size-5 text-gold-ink" aria-hidden="true" />
+                  <h3 className="font-serif text-2xl font-bold text-primary">{value.title}</h3>
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-primary mb-6">{value.title}</h3>
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {value.description}
                 </p>
@@ -330,15 +297,14 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div data-motion-reveal="">
-              <SectionHeading
-                eyebrow="Our Team"
+              <SectionHeading
                 title="ความร่วมมือของทีมผู้เชี่ยวชาญ"
-                description={`สำนักงานมีทีมทนายความและที่ปรึกษา${officeInfo.teamSize} ที่พร้อมทุ่มเททำงานเพื่อรักษาผลประโยชน์ของลูกความ เราทำงานร่วมกันเป็นทีมเพื่อให้ครอบคลุมทุกแง่มุมของกฎหมายอย่างละเอียดรอบคอบ`}
+                description={`สำนักงานมีทีมทนายความ ${officeInfo.teamSize} พร้อมที่ปรึกษาผู้เชี่ยวชาญหลายสาขา ที่พร้อมทุ่มเททำงานเพื่อรักษาผลประโยชน์ของลูกความ เราทำงานร่วมกันเป็นทีมเพื่อให้ครอบคลุมทุกแง่มุมของกฎหมายอย่างละเอียดรอบคอบ`}
               />
               <div className="mt-12 flex flex-col gap-8">
                 <div className="flex gap-6 items-start">
-                  <div className="size-14 rounded-2xl bg-white shadow-md flex items-center justify-center shrink-0">
-                    <Briefcase className="size-7 text-primary" />
+                  <div className="size-14 rounded-2xl bg-card shadow-card-hover flex items-center justify-center shrink-0">
+                    <Briefcase className="size-7 text-primary" aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="font-bold text-primary text-xl">เชี่ยวชาญเฉพาะทาง</h4>
@@ -346,8 +312,8 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <div className="flex gap-6 items-start">
-                  <div className="size-14 rounded-2xl bg-white shadow-md flex items-center justify-center shrink-0">
-                    <ShieldCheck className="size-7 text-primary" />
+                  <div className="size-14 rounded-2xl bg-card shadow-card-hover flex items-center justify-center shrink-0">
+                    <ShieldCheck className="size-7 text-primary" aria-hidden="true" />
                   </div>
                   <div>
                     <h4 className="font-bold text-primary text-xl">มาตรฐานวิชาชีพ</h4>
@@ -358,28 +324,28 @@ export default function AboutPage() {
               <div className="mt-14">
                 <Link
                   href="/th/team"
-                  className="inline-flex items-center gap-3 rounded-2xl bg-primary px-10 py-5 text-sm font-bold text-white shadow-xl transition-all hover:bg-primary-dark hover:scale-105"
+                  className="inline-flex items-center gap-3 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
                   ทำความรู้จักทีมงานทั้งหมด
-                  <ArrowRight className="size-5" />
+                  <ArrowRight className="size-5" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-8">
               {lawyers.slice(1, 5).map((lawyer, idx) => (
-                <div key={idx} className={`relative overflow-hidden rounded-[2.5rem] shadow-lg ${idx % 2 === 1 ? 'translate-y-12' : ''}`}>
-                  <div className="aspect-[3/4] relative bg-white">
+                <div key={idx} className={`relative overflow-hidden rounded-xl shadow-card ${idx % 2 === 1 ? 'translate-y-12' : ''}`}>
+                  <div className="aspect-[3/4] relative bg-card">
                     <Image
                       src={lawyer.image || '/person-placeholder.svg'}
                       alt={lawyer.name}
                       fill
-                      className="object-contain p-6 opacity-90 transition-transform duration-500 hover:scale-110"
+                      className="object-contain p-6 opacity-90"
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-                    <p className="text-xs font-bold text-gold uppercase tracking-widest mb-2">{lawyer.role}</p>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-gold-on-dark">{lawyer.role}</p>
                     <p className="font-serif text-xl font-bold leading-tight">{lawyer.name}</p>
                   </div>
                 </div>

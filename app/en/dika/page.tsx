@@ -46,7 +46,7 @@ export default function EnglishDikaPage() {
         <Container>
           <div className="grid gap-6 md:grid-cols-3">
             {principles.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <article key={item.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <item.icon className="size-7 text-gold" aria-hidden="true" />
                 <h2 className="mt-4 font-serif text-xl font-bold text-primary">{item.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.description}</p>

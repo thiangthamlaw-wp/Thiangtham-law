@@ -34,9 +34,9 @@ export default function EnglishPrivacyPage() {
             </h2>
             <p>
               The office collects personal information that you voluntarily provide through
-              contact forms, appointment requests, or legal consultation inquiries. This may
-              include your name, telephone number, email address, and details of the legal
-              matter you wish to discuss.
+              its contact channels, such as telephone, LINE, email, appointment requests, or
+              in-person consultations. This may include your name, telephone number, email
+              address, and details of the legal matter you wish to discuss.
             </p>
 
             <h2 className="mt-10 font-serif text-2xl font-bold text-primary">

@@ -30,7 +30,7 @@ export function CourtLinks({
   const isEnglish = locale === 'en'
   const courts = isEnglish ? courtsEn : courtsTh
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-card">
       {district && court && (
         <div className="mb-5 rounded-xl border border-gold/40 bg-gold/10 p-4">
           <p className="text-sm font-bold text-primary">

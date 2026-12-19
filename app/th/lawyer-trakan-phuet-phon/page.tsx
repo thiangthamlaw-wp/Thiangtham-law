@@ -6,10 +6,10 @@ import {
   FileText,
   Gavel,
   MapPin,
-  MessageCircle,
   ShieldCheck,
   UsersRound,
 } from 'lucide-react'
+import { LineIcon } from '@/components/icons/brand-icons'
 
 import { Container } from '@/components/container'
 import { PageHero } from '@/components/page-hero'
@@ -191,18 +191,18 @@ export default function LawyerTrakanPhuetPhonPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/th/contact"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-2.5 text-sm font-bold text-primary transition hover:bg-gold-soft"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 ติดต่อสำนักงาน
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
 
               <Link
-                href="/th/consultation"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-2.5 text-sm font-bold text-primary transition hover:border-gold hover:text-gold"
+                href="/th/contact"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-bold text-primary transition-colors hover:border-gold hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 นัดปรึกษากฎหมาย
-                <MessageCircle className="size-4" aria-hidden="true" />
+                <LineIcon className="size-4" />
               </Link>
             </div>
           </div>
@@ -213,9 +213,6 @@ export default function LawyerTrakanPhuetPhonPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-                Local Legal Support
-              </p>
               <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
                 ปรึกษาทนายในพื้นที่ตระการพืชผลและอุบลราชธานี
               </h2>
@@ -230,7 +227,7 @@ export default function LawyerTrakanPhuetPhonPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
               <h2 className="font-serif text-2xl font-bold text-primary">
                 ก่อนติดต่อทนาย ควรเตรียมอะไรบ้าง
               </h2>
@@ -259,9 +256,6 @@ export default function LawyerTrakanPhuetPhonPage() {
       <section className="bg-secondary/25 py-16 md:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-              Practice Areas
-            </p>
             <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
               งานกฎหมายที่ปรึกษาและรับดำเนินการ
             </h2>
@@ -274,7 +268,7 @@ export default function LawyerTrakanPhuetPhonPage() {
             {services.map((service) => (
               <article
                 key={service.title}
-                className="rounded-xl border border-border bg-white p-6 shadow-sm"
+                className="rounded-xl border border-border bg-card p-6 shadow-card"
               >
                 <service.icon className="size-6 text-gold" aria-hidden="true" />
                 <h2 className="mt-4 font-serif text-xl font-bold text-primary">
@@ -292,9 +286,6 @@ export default function LawyerTrakanPhuetPhonPage() {
       <section className="py-16 md:py-20">
         <Container>
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-              Common Questions
-            </p>
             <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
               ประเด็นที่ชาวตระการพืชผลถามบ่อย
             </h2>
@@ -309,7 +300,7 @@ export default function LawyerTrakanPhuetPhonPage() {
               { href: '/th/dika/la-ok-eng-dai-chotchoei', label: 'ลาออกเองได้ค่าชดเชยไหม' },
               { href: '/th/dika/thuang-ni-mai-phid-kodmai', label: 'ทวงหนี้อย่างไรไม่ผิดกฎหมาย' },
             ].map((item) => (
-              <Link key={item.href} href={item.href} className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-gold/40">
+              <Link key={item.href} href={item.href} className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-card transition hover:border-gold/40">
                 <span className="text-sm font-bold leading-7 text-primary group-hover:text-gold-ink">{item.label}</span>
                 <ArrowRight className="size-4 shrink-0 text-gold transition group-hover:translate-x-1" aria-hidden="true" />
               </Link>
@@ -321,10 +312,7 @@ export default function LawyerTrakanPhuetPhonPage() {
       <section className="py-16 md:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-start">
-            <div className="rounded-3xl border border-gold/25 bg-card p-6 md:p-8">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-                Trakan Phuet Phon / Ubon Ratchathani
-              </p>
+            <div className="rounded-2xl border border-gold/25 bg-card p-6 md:p-8">
               <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
                 ต้องการหาทนายใกล้ฉันในตระการพืชผล?
               </h2>
@@ -338,7 +326,7 @@ export default function LawyerTrakanPhuetPhonPage() {
                   <Link
                     key={district.href}
                     href={district.href}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
                   >
                     <MapPin className="size-3.5 text-gold" aria-hidden="true" />
                     {district.label}

@@ -6,7 +6,9 @@ import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
+import { LegalBasisList } from '@/components/legal-basis-list'
 import { englishLegalArticles, getEnglishLegalArticle } from '@/lib/data/articles-en'
+import { articleCategoryLegalBasis } from '@/lib/data/legal-basis'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -46,6 +48,7 @@ export default async function EnglishArticleDetailPage({ params }: Props) {
   const article = getEnglishLegalArticle(slug)
   if (!article) notFound()
   const related = englishLegalArticles.filter((item) => item.slug !== article.slug).slice(0, 3)
+  const legalBasis = articleCategoryLegalBasis[article.categoryKey]?.en ?? []
 
   return (
     <main>
@@ -72,7 +75,7 @@ export default async function EnglishArticleDetailPage({ params }: Props) {
                   <ul className="mt-5 space-y-3">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-3 leading-7 text-muted-foreground">
-                        <span className="mt-3 size-1.5 shrink-0 rounded-full bg-gold" />
+                        <span className="mt-3 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                         {bullet}
                       </li>
                     ))}
@@ -81,11 +84,14 @@ export default async function EnglishArticleDetailPage({ params }: Props) {
               </section>
             ))}
           </div>
-          <div className="mt-12 rounded-2xl border border-gold/35 bg-secondary/70 p-6 text-sm leading-7 text-muted-foreground">
+          <div className="mt-12">
+            <LegalBasisList entries={legalBasis} locale="en" />
+          </div>
+          <div className="mt-8 border-t border-gold/35 pt-5 text-sm leading-7 text-muted-foreground">
             This article provides general information and is not legal advice for a specific matter. Facts, documents, deadlines, and current law may lead to a different legal assessment.
           </div>
-          <Link href="/en/articles" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            <ArrowLeft className="size-4" /> Back to Articles
+          <Link href="/en/articles" className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary transition-colors hover:text-gold-ink">
+            <ArrowLeft className="size-4" aria-hidden="true" /> Back to Articles
           </Link>
         </Container>
       </article>

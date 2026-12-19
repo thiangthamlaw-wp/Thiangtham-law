@@ -6,6 +6,7 @@ import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
 import { ShareButtons } from '@/components/share-buttons'
+import { Badge } from '@/components/ui/badge'
 import { dikaKnowledge, getDikaEntry, getRelatedDika, dikaCategoryLabel } from '@/lib/data/dika-knowledge'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -105,9 +106,7 @@ export default async function DikaDetailPage({ params }: Props) {
       <article className="py-14 md:py-20">
         <Container className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-primary px-4 py-1 text-xs font-bold text-white">
-              {dikaCategoryLabel(entry.category)}
-            </span>
+            <Badge variant="primary">{dikaCategoryLabel(entry.category)}</Badge>
             {entry.dika && (
               <span className="rounded-full bg-gold/15 px-4 py-1 text-xs font-bold text-gold-ink">
                 <Gavel className="mr-1 inline size-3" aria-hidden="true" />
@@ -128,7 +127,7 @@ export default async function DikaDetailPage({ params }: Props) {
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
               <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-primary">
                 <Scale className="size-5 text-gold" aria-hidden="true" />
                 บทกฎหมายที่เกี่ยวข้อง
@@ -142,7 +141,7 @@ export default async function DikaDetailPage({ params }: Props) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-6 shadow-card">
               <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-primary">
                 <Gavel className="size-5 text-gold" aria-hidden="true" />
                 คำพิพากษาที่อ้างอิง
@@ -167,8 +166,8 @@ export default async function DikaDetailPage({ params }: Props) {
           <div className="mt-8">
             <ShareButtons title={entry.question} url={url} />
           </div>
-          <Link href="/th/dika" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            <ArrowLeft className="size-4" /> กลับไปหน้าฎีกาทั้งหมด
+          <Link href="/th/dika" className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary transition-colors hover:text-gold-ink">
+            <ArrowLeft className="size-4" aria-hidden="true" /> กลับไปหน้าฎีกาทั้งหมด
           </Link>
         </Container>
       </article>
@@ -180,7 +179,7 @@ export default async function DikaDetailPage({ params }: Props) {
               <Link
                 key={item.slug}
                 href={`/th/dika/${item.slug}`}
-                className="group rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:border-gold/40"
+                className="group rounded-xl border border-border bg-card p-6 shadow-card transition hover:border-gold/40"
               >
                 <p className="text-xs font-bold text-gold-ink">{dikaCategoryLabel(item.category)} · ข้อที่ {item.no}</p>
                 <h3 className="mt-3 font-serif text-lg font-bold leading-8 text-primary group-hover:text-gold-ink">

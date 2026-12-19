@@ -7,7 +7,7 @@ import {
 
 describe('isSameOriginRequest', () => {
   it('accepts a matching browser origin', () => {
-    const request = new Request('https://thiangtham-law.com/api/contact', {
+    const request = new Request('https://thiangtham-law.com/api/visitor-counter', {
       headers: {
         host: 'thiangtham-law.com',
         origin: 'https://thiangtham-law.com',
@@ -19,7 +19,7 @@ describe('isSameOriginRequest', () => {
   })
 
   it('rejects cross-site browser requests', () => {
-    const request = new Request('https://thiangtham-law.com/api/contact', {
+    const request = new Request('https://thiangtham-law.com/api/visitor-counter', {
       headers: {
         host: 'thiangtham-law.com',
         origin: 'https://attacker.example',
@@ -33,7 +33,7 @@ describe('isSameOriginRequest', () => {
 
 describe('readJsonBody', () => {
   it('parses bounded JSON', async () => {
-    const request = new Request('https://thiangtham-law.com/api/contact', {
+    const request = new Request('https://thiangtham-law.com/api/visitor-counter', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ ok: true }),
@@ -52,7 +52,7 @@ describe('readJsonBody', () => {
         controller.close()
       },
     })
-    const request = new Request('https://thiangtham-law.com/api/contact', {
+    const request = new Request('https://thiangtham-law.com/api/visitor-counter', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: stream,

@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/th/lawyers', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/th/process', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/th/case-studies', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/th/consultation', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/th/privacy', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/th/terms', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/th/team', priority: 0.7, changeFrequency: 'monthly' as const },
@@ -47,7 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/en/process', priority: 0.5, changeFrequency: 'monthly' as const },
     { path: '/en/case-studies', priority: 0.5, changeFrequency: 'monthly' as const },
     { path: '/en/contact', priority: 0.5, changeFrequency: 'monthly' as const },
-    { path: '/en/consultation', priority: 0.5, changeFrequency: 'monthly' as const },
     { path: '/en/privacy', priority: 0.5, changeFrequency: 'monthly' as const },
     { path: '/en/terms', priority: 0.5, changeFrequency: 'monthly' as const },
     { path: '/en/team', priority: 0.5, changeFrequency: 'monthly' as const },
@@ -75,7 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 3. Articles
   legalArticles.forEach((article) => {
     thDynamicPaths.push({ path: `/th/articles/${article.slug}`, priority: 0.6, changeFrequency: 'monthly' })
-    thDynamicPaths.push({ path: `/th/legal-knowledge/${article.slug}`, priority: 0.6, changeFrequency: 'monthly' })
   })
 
   // 4. Dika knowledge base (100 entries)
@@ -84,7 +81,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })
   englishLegalArticles.forEach((article) => {
     enDynamicPaths.push({ path: `/en/articles/${article.slug}`, priority: 0.5, changeFrequency: 'monthly' })
-    enDynamicPaths.push({ path: `/en/legal-knowledge/${article.slug}`, priority: 0.5, changeFrequency: 'monthly' })
   })
 
   const allRoutes = [

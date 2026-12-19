@@ -44,7 +44,7 @@ export const mainMenu: NavigationLink[] = [
 ]
 
 export const quickActions: NavigationLink[] = [
-  { href: '/consultation', label: 'นัดหมายปรึกษา', labelEn: 'Book Consultation' },
+  { href: '/contact', label: 'นัดหมายปรึกษา', labelEn: 'Book Consultation' },
   publicNavigation[6], // Process
   publicNavigation[7], // Contact
   { href: '/office', label: 'ที่ตั้งสำนักงาน', labelEn: 'Office Location' },
@@ -57,7 +57,6 @@ export const headerNavigation: NavigationLink[] = [
   { href: '/case-studies', label: 'งานคดี', labelEn: 'Cases' },
   { href: '/team', label: 'ทีมงาน', labelEn: 'Team' },
   { href: '/articles', label: 'กฎหมายน่ารู้', labelEn: 'Articles' },
-  { href: '/consultation', label: 'FAQ', labelEn: 'FAQ' },
   { href: '/contact', label: 'ติดต่อเรา', labelEn: 'Contact' },
 ]
 
@@ -138,6 +137,7 @@ export const legalKnowledgeMenuGroups: NavigationMenuGroup[] = [
     title: 'หมวดกฎหมาย',
     titleEn: 'Legal Categories',
     links: [
+      { label: 'ฐานข้อมูลข้อบัญญัติกฎหมาย', labelEn: 'Statutes Database', href: '/legal-knowledge#statutes' },
       { label: 'กฎหมายแพ่ง', labelEn: 'Civil Law', href: '/legal-knowledge/civil-law' },
       { label: 'กฎหมายอาญา', labelEn: 'Criminal Law', href: '/legal-knowledge/criminal-law' },
       { label: 'กฎหมายครอบครัว', labelEn: 'Family Law', href: '/legal-knowledge/family-law' },
@@ -164,6 +164,7 @@ export const articleMenuGroups: NavigationMenuGroup[] = [
     title: 'หมวดบทความ',
     titleEn: 'Article Categories',
     links: [
+      { label: 'ฐานข้อมูลข้อบัญญัติกฎหมาย', labelEn: 'Statutes Database', href: '/legal-knowledge#statutes' },
       { label: 'กฎหมายแพ่ง', labelEn: 'Civil Law', href: '/articles?category=civil' },
       { label: 'กฎหมายอาญา', labelEn: 'Criminal Law', href: '/articles?category=criminal' },
       { label: 'กฎหมายครอบครัว', labelEn: 'Family Law', href: '/articles?category=family' },
@@ -186,5 +187,5 @@ export const articleMenuGroups: NavigationMenuGroup[] = [
 export const navigationCta: NavigationLink = {
   label: 'ปรึกษาปัญหากฎหมาย',
   labelEn: 'Consultation',
-  href: '/consultation',
+  href: '/contact',
 }

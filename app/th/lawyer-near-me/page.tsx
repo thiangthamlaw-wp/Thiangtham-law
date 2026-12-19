@@ -4,10 +4,10 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
-  MessageCircle,
   Phone,
   Video,
 } from 'lucide-react'
+import { LineIcon } from '@/components/icons/brand-icons'
 
 import { Container } from '@/components/container'
 import { PageHero } from '@/components/page-hero'
@@ -127,7 +127,7 @@ const steps = [
   {
     icon: MapPin,
     title: 'แจ้งอำเภอของคุณ',
-    description: 'บอกว่าอยู่ที่อำเภอไหนในอุบลราชธานี พร้อมช่องทางติดต่อที่สะดวก ทั้งโทร LINE หรือแบบฟอร์ม',
+    description: 'บอกว่าอยู่ที่อำเภอไหนในอุบลราชธานี พร้อมช่องทางติดต่อที่สะดวก ทั้งโทรหรือ LINE',
   },
   {
     icon: Video,
@@ -237,7 +237,7 @@ export default function LawyerNearMePage() {
         <Container>
           <div className="grid gap-5 md:grid-cols-3">
             {steps.map((step) => (
-              <article key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-sm">
+              <article key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <step.icon className="size-6 text-gold" aria-hidden="true" />
                 <h2 className="mt-4 font-serif text-xl font-bold text-primary">{step.title}</h2>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">{step.description}</p>
@@ -246,15 +246,15 @@ export default function LawyerNearMePage() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/th/consultation"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-6 py-2.5 text-sm font-bold text-primary transition hover:bg-gold-soft"
+              href="/th/contact"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               ปรึกษาออนไลน์ฟรี
-              <MessageCircle className="size-4" aria-hidden="true" />
+              <LineIcon className="size-4" />
             </Link>
             <a
               href="tel:0823772404"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-2.5 text-sm font-bold text-primary transition hover:border-gold hover:text-gold"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-bold text-primary transition-colors hover:border-gold hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Phone className="size-4" aria-hidden="true" />
               โทร 082-377-2404
@@ -265,9 +265,6 @@ export default function LawyerNearMePage() {
 
       <section className="bg-secondary/25 py-16 md:py-20">
         <Container>
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-            Service Areas
-          </p>
           <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
             อำเภอที่มีหน้าแนะนำเฉพาะ
           </h2>
@@ -280,7 +277,7 @@ export default function LawyerNearMePage() {
               <Link
                 key={district.href}
                 href={district.href}
-                className="group rounded-xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-md"
+                className="group rounded-xl border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow] hover:border-gold/50 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <MapPin className="size-6 text-gold" aria-hidden="true" />
                 <h3 className="mt-4 font-serif text-xl font-bold text-primary group-hover:text-gold-ink">
@@ -293,6 +290,36 @@ export default function LawyerNearMePage() {
                 </span>
               </Link>
             ))}
+            <Link
+              href="/th/contact"
+              className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">ปรึกษาออนไลน์</p>
+                <p className="mt-3 font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  อยู่ต่างอำเภอก็ปรึกษาได้ก่อนตัดสินใจ
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                ติดต่อสำนักงาน
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+            <Link
+              href="/th/court-jurisdiction"
+              className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">เขตอำนาจศาล</p>
+                <p className="mt-3 font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  ตรวจสอบว่าคดีของคุณขึ้นศาลใด
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                ดูเขตอำนาจศาล
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </Container>
       </section>
@@ -301,9 +328,6 @@ export default function LawyerNearMePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-start">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-gold-ink">
-                All 25 Districts
-              </p>
               <h2 className="mt-3 font-serif text-3xl font-bold text-primary">
                 อำเภออื่น ๆ ปรึกษาออนไลน์และนัดหมายทั่วจังหวัด
               </h2>
@@ -315,7 +339,7 @@ export default function LawyerNearMePage() {
                 {otherDistricts.map((district) => (
                   <Link
                     key={district}
-                    href="/th/consultation"
+                    href="/th/contact"
                     className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
                   >
                     <MapPin className="size-3.5 text-gold" aria-hidden="true" />

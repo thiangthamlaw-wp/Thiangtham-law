@@ -142,10 +142,10 @@ export default function ThaiLayout({
     url: 'https://www.thiangthamlaw.com/th',
     image: 'https://www.thiangthamlaw.com/law-office-hero.png',
     foundingDate: '2007',
-    numberOfEmployees: 9,
+    numberOfEmployees: 8,
     telephone: officeContact.phones[0],
     email: officeContact.email,
-    logo: 'https://www.thiangthamlaw.com/law-office-logo.svg',
+    logo: 'https://www.thiangthamlaw.com/law-office-logo.png',
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '082-377-2404',

@@ -26,7 +26,7 @@ export default function SearchPage() {
       />
       <section className="py-14 md:py-20">
         <Container className="max-w-4xl">
-          <form action="/articles" className="flex overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <form action="/articles" className="flex overflow-hidden rounded-xl border border-border bg-card shadow-card">
             <label htmlFor="site-search" className="sr-only">
               คำค้นหา
             </label>
@@ -46,7 +46,7 @@ export default function SearchPage() {
             </button>
           </form>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            <Link href="/th/legal-knowledge" className="group rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <Link href="/th/legal-knowledge" className="group rounded-xl border border-border bg-card p-6 shadow-card">
               <BookOpenText className="size-7 text-gold" aria-hidden="true" />
               <h2 className="mt-4 font-serif text-xl font-bold text-primary">กฎหมายน่ารู้</h2>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
@@ -57,7 +57,7 @@ export default function SearchPage() {
                 <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </Link>
-            <Link href="/th/services" className="group rounded-2xl border border-border bg-card p-6 shadow-sm">
+            <Link href="/th/services" className="group rounded-xl border border-border bg-card p-6 shadow-card">
               <Search className="size-7 text-gold" aria-hidden="true" />
               <h2 className="mt-4 font-serif text-xl font-bold text-primary">บริการกฎหมาย</h2>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">

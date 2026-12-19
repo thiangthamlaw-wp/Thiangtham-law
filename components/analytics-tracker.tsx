@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 const sessionStorageKey = 'site_analytics_session_id'
 const heartbeatIntervalMs = 60_000
 
-type AnalyticsEvent = 'pageview' | 'heartbeat' | 'tel_click' | 'line_click' | 'consult_submit'
+type AnalyticsEvent = 'pageview' | 'heartbeat' | 'tel_click' | 'line_click'
 
 function isTrackablePath(pathname: string) {
   return (
@@ -56,14 +56,6 @@ function sendAnalyticsEvent(path: string, event: AnalyticsEvent) {
   })
 }
 
-/** ส่ง event ประเภท conversion (เช่น ส่งฟอร์มสำเร็จ) ด้วย path ปัจจุบัน */
-export function trackConversion(event: Extract<AnalyticsEvent, 'consult_submit'>) {
-  try {
-    sendAnalyticsEvent(window.location.pathname, event)
-  } catch {
-    // การวัดผลต้องไม่กระทบผู้ใช้
-  }
-}
 
 export function AnalyticsTracker() {
   const pathname = usePathname()

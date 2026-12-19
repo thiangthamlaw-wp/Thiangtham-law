@@ -108,7 +108,7 @@ export async function POST(request: Request) {
     sessionId?: unknown
   }
 
-  const allowedEvents = new Set(['pageview', 'heartbeat', 'tel_click', 'line_click', 'consult_submit'])
+  const allowedEvents = new Set(['pageview', 'heartbeat', 'tel_click', 'line_click'])
   if (typeof event !== 'string' || !allowedEvents.has(event)) {
     return jsonResponse({ ok: false, code: 'INVALID_EVENT' }, 400)
   }

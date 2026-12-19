@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { BriefcaseBusiness, GraduationCap, Scale } from 'lucide-react'
+import { BriefcaseBusiness, GraduationCap } from 'lucide-react'
 import { useTranslation } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import type { Member } from '@/types/team'
@@ -37,14 +37,11 @@ export function TeamMemberCard({
     <Link
       href={getTeamProfileHref(member.slug, locale)}
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-2xl hover:shadow-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ivory',
+        'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card transition-[border-color,box-shadow] duration-200 hover:border-gold/50 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ivory',
         featured && 'md:grid md:grid-cols-[0.9fr_1.1fr]',
         className,
       )}
     >
-      {/* Top subtle gold accent line */}
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold/0 to-transparent transition-all duration-500 group-hover:via-gold/70" />
-
       <div
         className={cn(
           'relative aspect-[4/5] w-full overflow-hidden bg-secondary',
@@ -56,44 +53,42 @@ export function TeamMemberCard({
           alt={name}
           fill
           priority={priority}
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover object-top"
           sizes={featured ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 25vw'}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>
 
-      <div className={cn('flex flex-1 flex-col p-6', featured && 'md:justify-center md:p-10')}>
+      <div className={cn('flex flex-1 flex-col p-6', featured && 'md:justify-center md:p-8')}>
         <div>
           <h3
             className={cn(
-              'font-serif text-xl font-bold text-primary transition-colors group-hover:text-gold-ink leading-snug',
+              'font-serif text-xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink',
               featured && 'md:text-3xl',
             )}
           >
             {name}
           </h3>
           {alternateName && alternateName !== name && (
-            <p className="mt-1 text-xs font-semibold text-primary/60">
+            <p className="mt-1 text-xs font-semibold text-muted-foreground">
               {alternateName}
             </p>
           )}
-          <div className="mt-2 inline-flex w-fit items-center rounded-md bg-gold/10 px-2.5 py-1 text-xs font-bold text-gold-ink tracking-wide">
+          <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">
             {role}
-          </div>
+          </p>
         </div>
 
         {member.licenseNumber && (
-          <div className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-bold text-primary">
-            <Scale className="size-3.5 text-gold-ink" aria-hidden="true" />
+          <p className="mt-4 w-fit border-t border-border pt-3 text-xs font-semibold text-muted-foreground">
             {t('ใบอนุญาตทนายความ', 'Lawyer License')} {member.licenseNumber}
-          </div>
+          </p>
         )}
 
-        <div className="mt-6 space-y-4 border-t border-border pt-6">
+        <div className="mt-5 space-y-3 border-t border-border pt-5">
           <div className="flex items-start gap-2.5">
             <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {t('ประวัติการศึกษา', 'Education')}
               </p>
               <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
@@ -105,7 +100,7 @@ export function TeamMemberCard({
           <div className="flex items-start gap-2.5">
             <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary/60">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {t('บทบาทในสำนักงาน', 'Office Role')}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -115,10 +110,9 @@ export function TeamMemberCard({
           </div>
         </div>
 
-        <div className="mt-auto flex items-center gap-2 pt-8 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-          <Scale className="size-3.5 text-gold-ink" aria-hidden="true" />
+        <div className="mt-auto flex items-center gap-2 pt-6 text-xs font-bold text-primary transition-colors group-hover:text-gold-ink">
           <span>{t('ดูบทบาทและประวัติ', 'View role and profile')}</span>
-          <div className="h-px w-8 bg-gold transition-all duration-500 group-hover:w-12" />
+          <span className="h-px w-6 bg-gold transition-colors duration-300 group-hover:w-10" aria-hidden="true" />
         </div>
       </div>
     </Link>

@@ -1,27 +1,19 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: 'หาทนาย จ้างทนาย ทีมทนายความเดชอุดม อุบลราชธานี รับว่าความทั่วราชอาณาจักร',
+  title: 'ทนายความและทีมกฎหมาย',
   description:
-    'ทีมทนายความสำนักกฎหมายเที่ยงธรรมทนายความ นำโดยทนายเกษม ฉิมพลี ประสบการณ์กว่า 19 ปี ให้คำปรึกษา วางแนวทาง และดำเนินคดีแพ่ง อาญา ครอบครัว มรดก ที่ดิน ทั่วอุบลราชธานีและทั่วราชอาณาจักร โทร 082-377-2404',
+    'ทำความรู้จักทีมทนายความของสำนักกฎหมายเที่ยงธรรมทนายความ นำโดยนายเกษม ฉิมพลี ประสบการณ์กว่า 19 ปี ดูแลคดีแพ่ง อาญา ครอบครัว มรดก และที่ดินทั่วราชอาณาจักร',
   alternates: {
     canonical: 'https://www.thiangthamlaw.com/th/lawyers',
     languages: {
       'th-TH': 'https://www.thiangthamlaw.com/th/lawyers',
-      'en-US': 'https://www.thiangthamlaw.com/en/lawyers',
-      'x-default': 'https://www.thiangthamlaw.com/th/lawyers',
+      'en-US': 'https://www.thiangthamlaw.com/en/team',
     },
-  },
-  openGraph: {
-    title: 'ทีมทนายความเดชอุดม อุบลราชธานี รับว่าความทั่วราชอาณาจักร',
-    description: 'หาทนาย จ้างทนาย ปรึกษากฎหมายกับทีมทนายประสบการณ์กว่า 19 ปี โทร 082-377-2404',
-    url: 'https://www.thiangthamlaw.com/th/lawyers',
-    siteName: 'สำนักกฎหมายเที่ยงธรรมทนายความ',
-    locale: 'th_TH',
-    type: 'website',
   },
 }
 
-export default function LawyersLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <>{children}</>
+export default function LawyersLayout({ children }: { children: ReactNode }) {
+  return children
 }

@@ -1,8 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Globe, Link2, Send, Share2 } from 'lucide-react'
+import { Check, Link2, Share2 } from 'lucide-react'
+import {
+  FacebookIcon,
+  LineIcon,
+  XIcon,
+} from '@/components/icons/brand-icons'
 import { useTranslation } from '@/lib/i18n'
+
+const actionClass =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition-colors hover:border-gold/50 hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold'
 
 /**
  * ปุ่มแชร์บทความ/ฎีกา — LINE, Facebook, X, คัดลอกลิงก์, แชร์ผ่านเครื่อง
@@ -42,17 +50,17 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
     {
       label: 'LINE',
       href: `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`,
-      icon: Send,
+      Icon: LineIcon,
     },
     {
       label: 'Facebook',
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-      icon: Globe,
+      Icon: FacebookIcon,
     },
     {
       label: 'X',
       href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-      icon: Share2,
+      Icon: XIcon,
     },
   ]
 
@@ -68,30 +76,30 @@ export function ShareButtons({ title, url }: { title: string; url: string }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${t('แชร์ทาง', 'Share via')} ${button.label}`}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
+          className={actionClass}
         >
-          <button.icon className="size-4 text-gold" aria-hidden="true" />
+          <button.Icon className="size-4 text-gold-ink" />
           {button.label}
         </a>
       ))}
       <button
         type="button"
         onClick={copyLink}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
+        className={actionClass}
       >
         {copied ? (
-          <Check className="size-4 text-green-600" aria-hidden="true" />
+          <Check className="size-4 text-jade" aria-hidden="true" />
         ) : (
-          <Link2 className="size-4 text-gold" aria-hidden="true" />
+          <Link2 className="size-4 text-gold-ink" aria-hidden="true" />
         )}
         {copied ? t('คัดลอกแล้ว', 'Copied!') : t('คัดลอกลิงก์', 'Copy link')}
       </button>
       <button
         type="button"
         onClick={nativeShare}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-xs font-bold text-primary transition hover:border-gold/50 hover:text-gold-ink"
+        className={actionClass}
       >
-        <Share2 className="size-4 text-gold" aria-hidden="true" />
+        <Share2 className="size-4 text-gold-ink" aria-hidden="true" />
         {t('แชร์', 'Share')}
       </button>
     </div>

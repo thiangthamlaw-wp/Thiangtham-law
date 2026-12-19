@@ -99,10 +99,10 @@ export function VisitorCounter() {
   if (count === 0 && displayCount === 0) return null
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-primary-dark/40 px-4 py-2 text-gold transition-[border-color,background-color] duration-200 hover:border-gold/50">
-      <Users className="size-4 animate-pulse" />
+    <div className="inline-flex items-center gap-2 rounded-lg border border-gold-on-dark/25 bg-primary-dark/40 px-4 py-2 text-gold-on-dark">
+      <Users className="size-4" aria-hidden="true" />
       <div className="flex flex-col">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-gold/60">{t('ผู้เข้าชม', 'Visitors')}</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-gold-on-dark">{t('ผู้เข้าชม', 'Visitors')}</span>
         <span className="font-mono text-lg font-black tabular-nums">
           {displayCount.toLocaleString()}
         </span>

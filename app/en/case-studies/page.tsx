@@ -72,7 +72,7 @@ export default function EnglishCaseStudiesPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               {matterTypes.map((item) => (
-                <div key={item} className="rounded-lg border border-border bg-white p-5">
+                <div key={item} className="rounded-lg border border-border bg-card p-5">
                   <p className="font-serif text-xl font-bold text-primary">{item}</p>
                 </div>
               ))}
@@ -91,7 +91,7 @@ export default function EnglishCaseStudiesPage() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {processSteps.map((step, index) => (
-              <article key={step.title} className="rounded-xl border border-border bg-card p-6">
+              <article key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <div className="flex items-center gap-3">
                   <span className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-gold">
                     {index + 1}

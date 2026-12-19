@@ -1,5 +1,19 @@
+import type { Metadata } from 'next'
 import { Container } from '@/components/container'
 import { PageHero } from '@/components/page-hero'
+
+export const metadata: Metadata = {
+  title: 'ข้อกำหนดและเงื่อนไขการใช้งาน',
+  description:
+    'ข้อกำหนดและเงื่อนไขการใช้งานเว็บไซต์และข้อมูลทางกฎหมายของสำนักกฎหมายเที่ยงธรรมทนายความ',
+  alternates: {
+    canonical: 'https://www.thiangthamlaw.com/th/terms',
+    languages: {
+      'th-TH': 'https://www.thiangthamlaw.com/th/terms',
+      'en-US': 'https://www.thiangthamlaw.com/en/terms',
+    },
+  },
+}
 
 export default function TermsPage() {
   return (
@@ -32,7 +46,7 @@ export default function TermsPage() {
 
             <h2 className="mt-10 font-serif text-2xl font-bold text-primary">4. การติดต่อและการรับเรื่อง</h2>
             <p>
-              การส่งข้อความผ่านแบบฟอร์มการติดต่อบนเว็บไซต์ **ไม่ถือเป็นการก่อให้เกิดความสัมพันธ์ระหว่างทนายความและลูกความ** จนกว่าจะมีการตกลงรับงานและลงนามในเอกสารแต่งตั้งทนายความอย่างเป็นทางการ
+              การติดต่อสำนักงานผ่านช่องทางต่าง ๆ ที่แสดงบนเว็บไซต์ **ไม่ถือเป็นการก่อให้เกิดความสัมพันธ์ระหว่างทนายความและลูกความ** จนกว่าจะมีการตกลงรับงานและลงนามในเอกสารแต่งตั้งทนายความอย่างเป็นทางการ
             </p>
 
             <h2 className="mt-10 font-serif text-2xl font-bold text-primary">5. กฎหมายที่ใช้บังคับ</h2>

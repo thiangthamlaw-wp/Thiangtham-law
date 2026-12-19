@@ -29,6 +29,20 @@ export default function EnglishLegalKnowledgePage() {
       />
       <section className="py-14 md:py-20">
         <Container>
+          <div className="mb-12 rounded-2xl border border-gold/30 bg-secondary/50 p-6 md:p-8">
+            <h2 className="font-serif text-2xl font-bold text-primary">Thai Statutes Database & Official Government Sources</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">
+              Looking for the text of Thai statutes, key sections, and links to the official websites of Thai government agencies?
+              The statutory database is maintained in Thai on the Legal Knowledge page.
+            </p>
+            <Link
+              href="/th/legal-knowledge#statutes"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              Open the Statutes Database (Thai)
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {englishLegalArticles.slice(0, 6).map((article) => (
               <ArticleCard key={article.slug} article={article} locale="en" />

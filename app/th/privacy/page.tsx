@@ -1,5 +1,19 @@
+import type { Metadata } from 'next'
 import { Container } from '@/components/container'
 import { PageHero } from '@/components/page-hero'
+
+export const metadata: Metadata = {
+  title: 'นโยบายความเป็นส่วนตัว',
+  description:
+    'นโยบายความเป็นส่วนตัวและการดูแลข้อมูลส่วนบุคคลของลูกความและผู้เยี่ยมชมเว็บไซต์ สำนักกฎหมายเที่ยงธรรมทนายความ',
+  alternates: {
+    canonical: 'https://www.thiangthamlaw.com/th/privacy',
+    languages: {
+      'th-TH': 'https://www.thiangthamlaw.com/th/privacy',
+      'en-US': 'https://www.thiangthamlaw.com/en/privacy',
+    },
+  },
+}
 
 export default function PrivacyPage() {
   return (
@@ -14,7 +28,7 @@ export default function PrivacyPage() {
           <div className="prose prose-navy max-w-none leading-8 text-muted-foreground">
             <h2 className="font-serif text-2xl font-bold text-primary">1. การเก็บรวบรวมข้อมูลส่วนบุคคล</h2>
             <p>
-              สำนักงานจะเก็บรวบรวมข้อมูลส่วนบุคคลที่ท่านให้ไว้โดยสมัครใจผ่านแบบฟอร์มการติดต่อ การนัดหมาย หรือการปรึกษาทางกฎหมาย เช่น ชื่อ-นามสกุล เบอร์โทรศัพท์ อีเมล และรายละเอียดของข้อพิพาท
+              สำนักงานจะเก็บรวบรวมข้อมูลส่วนบุคคลที่ท่านให้ไว้โดยสมัครใจผ่านช่องทางการติดต่อของสำนักงาน เช่น โทรศัพท์ LINE อีเมล การนัดหมาย หรือการเข้าปรึกษาที่สำนักงาน เช่น ชื่อ-นามสกุล เบอร์โทรศัพท์ อีเมล และรายละเอียดของข้อพิพาท
             </p>
 
             <h2 className="mt-10 font-serif text-2xl font-bold text-primary">2. วัตถุประสงค์ในการใช้ข้อมูล</h2>

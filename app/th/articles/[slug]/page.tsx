@@ -7,7 +7,9 @@ import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
 import { ShareButtons } from '@/components/share-buttons'
+import { LegalBasisList } from '@/components/legal-basis-list'
 import { getLegalArticle, legalArticles } from '@/lib/data/articles'
+import { articleCategoryLegalBasis } from '@/lib/data/legal-basis'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -48,6 +50,7 @@ export default async function ArticleDetailPage({ params }: Props) {
   const article = getLegalArticle(slug)
   if (!article) notFound()
   const related = legalArticles.filter((item) => item.slug !== article.slug).slice(0, 3)
+  const legalBasis = articleCategoryLegalBasis[article.categoryKey]?.th ?? []
 
   const url = `https://www.thiangthamlaw.com/th/articles/${article.slug}`
   const articleJsonLd = {
@@ -98,7 +101,7 @@ export default async function ArticleDetailPage({ params }: Props) {
                   <ul className="mt-5 space-y-3">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-3 leading-7 text-muted-foreground">
-                        <span className="mt-3 size-1.5 shrink-0 rounded-full bg-gold" />
+                        <span className="mt-3 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                         {bullet}
                       </li>
                     ))}
@@ -107,15 +110,18 @@ export default async function ArticleDetailPage({ params }: Props) {
               </section>
             ))}
           </div>
-          <div className="mt-12 rounded-2xl border border-gold/35 bg-secondary/70 p-6 text-sm leading-7 text-muted-foreground">
+          <div className="mt-12">
+            <LegalBasisList entries={legalBasis} locale="th" />
+          </div>
+          <div className="mt-8 border-t border-gold/35 pt-5 text-sm leading-7 text-muted-foreground">
             บทความนี้เป็นข้อมูลทั่วไป ไม่ใช่คำปรึกษาทางกฎหมายเฉพาะกรณี
             ข้อเท็จจริง เอกสาร และกำหนดเวลาของแต่ละเรื่องอาจทำให้แนวทางแตกต่างกัน
           </div>
           <div className="mt-8">
             <ShareButtons title={article.title} url={`https://www.thiangthamlaw.com/th/articles/${article.slug}`} />
           </div>
-          <Link href="/th/articles" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            <ArrowLeft className="size-4" /> กลับไปหน้าบทความ
+          <Link href="/th/articles" className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary transition-colors hover:text-gold-ink">
+            <ArrowLeft className="size-4" aria-hidden="true" /> กลับไปหน้าบทความ
           </Link>
         </Container>
       </article>

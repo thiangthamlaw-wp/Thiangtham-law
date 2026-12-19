@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
+import Link from 'next/link'
 import { Container } from '@/components/container'
 import { PageHero } from '@/components/page-hero'
 import { getLocalePath, useTranslation } from '@/lib/i18n'
@@ -98,12 +99,12 @@ export function TeamPage({ groups }: TeamPageProps) {
               )}
             </p>
           </div>
-          <a
+          <Link
             href={getLocalePath('/contact', locale)}
-            className="inline-flex h-14 items-center justify-center rounded-xl bg-gold px-8 font-black uppercase tracking-widest text-primary-dark shadow-lg shadow-gold/20 transition-all hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+            className="inline-flex min-h-12 items-center justify-center rounded-lg bg-gold px-7 py-3 text-sm font-bold text-white shadow-card transition-colors hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             {t('ติดต่อสำนักงาน', 'Contact the Office')}
-          </a>
+          </Link>
         </Container>
       </section>
     </main>

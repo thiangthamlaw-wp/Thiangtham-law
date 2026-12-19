@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Gavel, ClipboardCheck, Scale, ShieldAlert, ArrowRight } from 'lucide-react'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
@@ -68,30 +69,56 @@ export default function CaseStudiesPage() {
       {/* Case Categories Grid */}
       <section className="py-20 md:py-32">
         <Container>
-          <div className="flex flex-col items-center text-center mb-16">
-            <span className="text-sm font-bold uppercase tracking-widest text-gold mb-4">Litigation Categories</span>
+          <div className="mb-14 text-center">
             <h2 className="font-serif text-4xl font-bold text-primary md:text-5xl">หมวดหมู่คดีความ</h2>
-            <div className="mt-8 h-1 w-20 bg-gold" />
           </div>
           
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {litigationServices.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
+            <Link
+              href="/th/contact"
+              className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">ปรึกษาแนวทางคดี</p>
+                <p className="mt-3 font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  ยังไม่แน่ใจว่าเรื่องของคุณอยู่ในหมวดใด?
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                ให้ทีมงานช่วยประเมิน
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+            <Link
+              href="/th/process"
+              className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold-ink">ขั้นตอนการทำงาน</p>
+                <p className="mt-3 font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  ดูขั้นตอนการรับเรื่องตั้งแต่ต้นจนจบ
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                ดูขั้นตอนการใช้บริการ
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </Container>
       </section>
 
       {/* Professional Process Section */}
       <section className="bg-secondary/10 py-24 md:py-32 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
         
         <Container>
           <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div>
               <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-primary text-gold mb-8">
-                <Gavel className="size-7" />
+                <Gavel className="size-7" aria-hidden="true" />
               </div>
               <h2 className="font-serif text-4xl font-bold text-primary mb-6">มาตรฐานการทำงานคดี</h2>
               <p className="text-lg leading-relaxed text-muted-foreground mb-8">
@@ -107,7 +134,7 @@ export default function CaseStudiesPage() {
                   'ยึดถือมรรยาททนายความอย่างเคร่งครัด'
                 ].map((item) => (
                   <li key={item} className="flex gap-3 text-primary font-bold">
-                    <Scale className="size-5 text-gold shrink-0 mt-0.5" />
+                    <Scale className="size-5 text-gold shrink-0 mt-0.5" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
@@ -116,10 +143,8 @@ export default function CaseStudiesPage() {
 
             <div className="grid gap-6">
               {processSteps.map((step, index) => (
-                <div key={index} className="flex gap-6 rounded-3xl bg-white p-8 shadow-sm border border-border transition-all hover:shadow-xl hover:-translate-y-1">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-gold font-bold">
-                    {index + 1}
-                  </div>
+                <div key={index} className="flex gap-5 border-t border-border pt-6">
+                  <span className="font-serif text-2xl font-bold text-gold-ink" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <div>
                     <h3 className="font-serif text-xl font-bold text-primary mb-2">{step.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
@@ -134,9 +159,9 @@ export default function CaseStudiesPage() {
       {/* Preparation Section */}
       <section className="py-24 md:py-32">
         <Container>
-          <div className="rounded-[3rem] bg-primary p-10 md:p-20 text-white shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-16 opacity-[0.05]">
-              <ClipboardCheck className="size-64" />
+          <div className="rounded-2xl bg-primary p-10 md:p-20 text-white shadow-card relative overflow-hidden">
+            <div className="absolute right-0 top-0 p-8 opacity-[0.04]" aria-hidden="true">
+              <ClipboardCheck className="size-56" strokeWidth={1} aria-hidden="true" />
             </div>
             
             <div className="relative z-10 grid gap-12 lg:grid-cols-2">
@@ -148,10 +173,10 @@ export default function CaseStudiesPage() {
                 <div className="flex flex-wrap gap-4">
                   <a 
                     href="/th/contact"
-                    className="inline-flex items-center gap-3 rounded-2xl bg-gold px-10 py-5 text-sm font-black uppercase tracking-widest text-primary shadow-xl transition-all hover:bg-gold-soft active:scale-95"
+                    className="inline-flex min-h-12 items-center gap-3 rounded-lg bg-gold px-7 py-3 text-sm font-bold text-white shadow-card transition-colors hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     ติดต่อทนายความ
-                    <ArrowRight className="size-5" />
+                    <ArrowRight className="size-5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -175,8 +200,8 @@ export default function CaseStudiesPage() {
             </div>
           </div>
 
-          <div className="mt-16 flex gap-6 items-start rounded-3xl bg-secondary/20 p-8 border border-gold/20">
-            <ShieldAlert className="size-8 text-gold shrink-0 mt-1" />
+          <div className="mt-16 flex gap-6 items-start rounded-2xl bg-secondary/20 p-8 border border-gold/20">
+            <ShieldAlert className="size-8 text-gold shrink-0 mt-1" aria-hidden="true" />
             <div className="space-y-2">
               <h4 className="font-bold text-primary">คำแนะนำเรื่องข้อมูลคดี</h4>
               <p className="text-sm leading-relaxed text-muted-foreground">

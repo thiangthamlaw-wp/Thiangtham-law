@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
-import { englishLegalArticles } from '@/lib/data/articles-en'
+import { englishLegalArticles, getEnglishLegalArticle } from '@/lib/data/articles-en'
 import type { ArticleCategoryKey } from '@/lib/data/articles'
 
 const categories: Record<string, { title: string; description: string; articleCategoryKey?: ArticleCategoryKey }> = {
@@ -46,7 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EnglishLegalKnowledgeCategoryPage({ params }: Props) {
   const { slug } = await params
   const category = categories[slug as keyof typeof categories]
-  if (!category) notFound()
+  if (!category) {
+    if (getEnglishLegalArticle(slug)) {
+      redirect(`/en/articles/${slug}`)
+    }
+    notFound()
+  }
 
   const filteredArticles = category.articleCategoryKey
     ? englishLegalArticles.filter((article) => article.categoryKey === category.articleCategoryKey)

@@ -8,14 +8,12 @@ export type TeamSectionConfig = {
   label: LocalizedText
   title: LocalizedText
   description: LocalizedText
-  eyebrow?: LocalizedText
 }
 
 export const teamSectionConfigs: TeamSectionConfig[] = [
   {
     id: 'leader',
     label: { th: 'หัวหน้าสำนักงาน', en: 'Head Lawyer' },
-    eyebrow: { th: 'หัวหน้าสำนักงาน', en: 'Head Lawyer' },
     title: { th: 'หัวหน้าสำนักงาน', en: 'Head Lawyer' },
     description: {
       th: 'ดูแลทิศทางการทำงานของสำนักงาน การพิจารณาประเด็นสำคัญ และการประสานงานกับทีมทนายความตามข้อมูลและเอกสารของแต่ละเรื่อง',
@@ -25,7 +23,6 @@ export const teamSectionConfigs: TeamSectionConfig[] = [
   {
     id: 'lawyer',
     label: { th: 'ทีมทนายความ', en: 'Lawyers' },
-    eyebrow: { th: 'ทีมทนายความ', en: 'Lawyers' },
     title: { th: 'ทีมทนายความ', en: 'Lawyers' },
     description: {
       th: 'รับฟังข้อเท็จจริง ตรวจเอกสาร วิเคราะห์ประเด็นกฎหมาย และสนับสนุนการดำเนินงานคดีร่วมกับทีมสำนักงาน',
@@ -35,7 +32,6 @@ export const teamSectionConfigs: TeamSectionConfig[] = [
   {
     id: 'advisor',
     label: { th: 'ที่ปรึกษาทางกฎหมาย', en: 'Legal Consultants' },
-    eyebrow: { th: 'ที่ปรึกษาทางกฎหมาย', en: 'Legal Consultants' },
     title: { th: 'ที่ปรึกษาทางกฎหมาย', en: 'Legal Consultants' },
     description: {
       th: 'สนับสนุนการพิจารณาประเด็น งานเอกสารเฉพาะด้าน งานวิชาการ และการประสานงานตามขอบเขตบทบาทที่เกี่ยวข้อง',
@@ -45,7 +41,6 @@ export const teamSectionConfigs: TeamSectionConfig[] = [
   {
     id: 'staff',
     label: { th: 'ทีมสำนักงานและฝ่ายประสานงานคดี', en: 'Office and Case Coordination Team' },
-    eyebrow: { th: 'ฝ่ายสำนักงาน', en: 'Office Team' },
     title: { th: 'ทีมสำนักงานและฝ่ายประสานงานคดี', en: 'Office and Case Coordination Team' },
     description: {
       th: 'ดูแลการนัดหมาย เอกสาร การติดตามขั้นตอน และการประสานงานเบื้องต้นกับลูกความ โดยไม่ให้คำปรึกษาทางกฎหมายแทนทนายความ',

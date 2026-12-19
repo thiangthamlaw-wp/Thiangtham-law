@@ -13,20 +13,20 @@ type LanguageSwitcherProps = {
 const languageOptions: Array<{
   locale: Locale
   label: string
-  ariaLabel: string
-  changedLabel: string
+  ariaLabel: readonly [th: string, en: string]
+  changedLabel: readonly [th: string, en: string]
 }> = [
   {
     locale: 'th',
     label: 'ไทย',
-    ariaLabel: 'Switch language to Thai',
-    changedLabel: 'Language changed to Thai',
+    ariaLabel: ['เปลี่ยนภาษาเป็นภาษาไทย', 'Switch language to Thai'],
+    changedLabel: ['เปลี่ยนภาษาเป็นภาษาไทยแล้ว', 'Language changed to Thai'],
   },
   {
     locale: 'en',
     label: 'EN',
-    ariaLabel: 'Switch language to English',
-    changedLabel: 'Language changed to English',
+    ariaLabel: ['เปลี่ยนภาษาเป็นภาษาอังกฤษ', 'Switch language to English'],
+    changedLabel: ['เปลี่ยนภาษาเป็นภาษาอังกฤษแล้ว', 'Language changed to English'],
   },
 ]
 
@@ -34,7 +34,7 @@ export function LanguageSwitcher({
   className,
   size = 'compact',
 }: LanguageSwitcherProps) {
-  const { targetLocale, successLocale, switchLocale } = useTranslation()
+  const { t, targetLocale, successLocale, switchLocale } = useTranslation()
   const [rippleLocale, setRippleLocale] = useState<Locale | null>(null)
   const rippleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -58,7 +58,7 @@ export function LanguageSwitcher({
 
   const statusText = successLocale
     ? languageOptions.find((option) => option.locale === successLocale)?.changedLabel
-    : ''
+    : null
 
   return (
     <div
@@ -66,7 +66,7 @@ export function LanguageSwitcher({
       data-active-locale={targetLocale}
       data-size={size}
       role="group"
-      aria-label="Language switcher"
+      aria-label={t('ตัวเลือกภาษา', 'Language switcher')}
     >
       <span className="language-switcher__indicator" aria-hidden="true" />
       {languageOptions.map((option) => {
@@ -80,7 +80,7 @@ export function LanguageSwitcher({
             className="language-switcher__option"
             data-active={active ? 'true' : 'false'}
             data-ripple={rippleLocale === option.locale ? 'true' : 'false'}
-            aria-label={option.ariaLabel}
+            aria-label={t(option.ariaLabel[0], option.ariaLabel[1])}
             aria-pressed={active}
             onPointerDown={() => showRipple(option.locale)}
             onClick={() => switchLocale(option.locale)}
@@ -95,7 +95,7 @@ export function LanguageSwitcher({
         )
       })}
       <span className="sr-only" aria-live="polite">
-        {statusText}
+        {statusText ? t(statusText[0], statusText[1]) : ''}
       </span>
     </div>
   )

@@ -1,19 +1,12 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-  ChevronDown,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Phone,
-  Search,
-  X,
-} from 'lucide-react'
+import { ChevronDown, MapPin, Menu, Phone, Search, X } from 'lucide-react'
 import { Container } from '@/components/container'
+import { LineIcon } from '@/components/icons/brand-icons'
 import { MobileNavigationAccordion } from '@/components/mobile-services-accordion'
 import {
   LegalKnowledgeDropdown,
@@ -51,9 +44,9 @@ function TopInfoBar() {
           href={officeContact.mapUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden min-w-0 items-center gap-2 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:flex"
+          className="hidden min-w-0 items-center gap-2 transition hover:text-gold-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark lg:flex"
         >
-          <MapPin className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
+          <MapPin className="size-3.5 shrink-0 text-gold-on-dark" aria-hidden="true" />
           <span className="truncate">
             {t('ที่อยู่สำนักงาน:', 'Office Address:')} {t(officeContact.address, officeContact.addressEn)}
           </span>
@@ -61,22 +54,22 @@ function TopInfoBar() {
         <div className="flex w-full items-center justify-center gap-5 md:w-auto md:justify-end">
           <a
             href={`tel:${officeContact.phones[0].replace(/-/g, '')}`}
-            className="inline-flex items-center gap-1.5 transition hover:text-gold"
+            className="inline-flex items-center gap-1.5 rounded-sm transition hover:text-gold-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark"
           >
-            <Phone className="size-3.5 text-gold" aria-hidden="true" />
+            <Phone className="size-3.5 text-gold-on-dark" aria-hidden="true" />
             <span className="font-bold">{officeContact.phones[0]}</span>
           </a>
           <a
             href={officeContact.lineUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 transition hover:text-gold"
+            className="inline-flex items-center gap-1.5 rounded-sm transition hover:text-gold-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark"
           >
-            <MessageCircle className="size-3.5 text-gold" aria-hidden="true" />
+            <LineIcon className="size-3.5 text-gold-on-dark" />
             <span className="font-bold">LINE ID</span>
           </a>
 
-          <div className="ml-2 hidden items-center border-l border-white/10 pl-5 md:flex">
+          <div className="ml-2 hidden items-center border-l border-white/10 pl-5 lg:flex">
             <LanguageSwitcher />
           </div>
         </div>
@@ -85,13 +78,14 @@ function TopInfoBar() {
   )
 }
 
-
 function BrandingHeader({
   mobileOpen,
   onToggleMobile,
+  toggleRef,
 }: {
   mobileOpen: boolean
   onToggleMobile: () => void
+  toggleRef: RefObject<HTMLButtonElement | null>
 }) {
   const { locale, t } = useTranslation()
 
@@ -102,16 +96,14 @@ function BrandingHeader({
           href={getLocalePath('/', locale)}
           className="group flex min-w-0 max-w-[calc(100%-3.5rem)] flex-1 items-center gap-4 overflow-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:max-w-none"
         >
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg border border-gold/40 bg-primary shadow-md transition-transform duration-200 group-hover:scale-[1.03]">
-            <Image
-              src="/law-office-logo.svg"
-              alt={t(officeInfo.name, officeInfo.englishName)}
-              width={64}
-              height={64}
-              priority
-              className="size-full object-contain p-1"
-            />
-          </div>
+          <Image
+            src="/law-office-seal.png"
+            alt={t(officeInfo.name, officeInfo.englishName)}
+            width={72}
+            height={72}
+            priority
+            className="size-16 shrink-0 object-contain sm:size-[4.5rem]"
+          />
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-serif text-lg font-bold text-primary sm:text-2xl lg:text-3xl">
               {t(officeInfo.name, officeInfo.englishName)}
@@ -123,11 +115,11 @@ function BrandingHeader({
         </Link>
 
         <div className="flex shrink-0 items-center gap-3">
-          <div className="hidden flex-col items-end gap-0.5 lg:flex mr-4">
+          <div className="mr-4 hidden flex-col items-end gap-0.5 lg:flex">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">{t('สายด่วนปรึกษา', 'Legal Hotline')}</span>
             <a
               href={`tel:${officeContact.phones[0].replace(/-/g, '')}`}
-              className="text-lg font-bold text-primary transition-colors hover:text-gold"
+              className="rounded-sm text-lg font-bold text-primary transition-colors hover:text-gold"
             >
               {officeContact.phones[0]}
             </a>
@@ -135,7 +127,7 @@ function BrandingHeader({
 
           <Link
             href={getLocalePath(navigationCta.href, locale)}
-            className="hidden rounded-xl bg-gold px-7 py-3 text-sm font-bold text-white shadow-md shadow-gold/10 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:block"
+            className="hidden rounded-lg bg-gold px-6 py-3 text-sm font-bold text-white shadow-card transition-colors duration-200 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:block"
           >
             {t(navigationCta.label, navigationCta.labelEn)}
           </Link>
@@ -143,21 +135,21 @@ function BrandingHeader({
           <LanguageSwitcher className="lg:hidden" size="comfortable" />
 
           <button
+            ref={toggleRef}
             type="button"
             onClick={onToggleMobile}
-            className="flex size-11 items-center justify-center rounded-sm border-2 border-primary/20 text-primary transition-[background-color,color,border-color] duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+            className="flex size-11 items-center justify-center rounded-lg border-2 border-primary/20 text-primary transition-[background-color,color,border-color] duration-200 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
             aria-label={mobileOpen ? t('ปิดเมนู', 'Close Menu') : t('เปิดเมนู', 'Open Menu')}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+            {mobileOpen ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>
         </div>
       </Container>
     </div>
   )
 }
-
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -166,7 +158,28 @@ export function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<DropdownKey | null>(null)
   const servicesTriggerRef = useRef<HTMLButtonElement>(null)
   const knowledgeTriggerRef = useRef<HTMLButtonElement>(null)
+  const mobileToggleRef = useRef<HTMLButtonElement>(null)
   const closeMenuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      setMobileOpen(false)
+      mobileToggleRef.current?.focus({ preventScroll: true })
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [mobileOpen])
 
   useEffect(() => {
     if (!openMenu) return
@@ -251,9 +264,10 @@ export function SiteHeader() {
       <BrandingHeader
         mobileOpen={mobileOpen}
         onToggleMobile={() => setMobileOpen((value) => !value)}
+        toggleRef={mobileToggleRef}
       />
 
-      <div className="hidden border-b border-white/5 bg-primary text-primary-foreground shadow-md lg:block">
+      <div className="hidden border-y border-white/10 bg-primary-dark text-primary-foreground shadow-card lg:block">
         <Container>
           <nav
             className="relative flex min-h-14 items-center justify-center gap-1"
@@ -302,8 +316,8 @@ export function SiteHeader() {
                       }}
                       data-active={active || menuOpen ? 'true' : 'false'}
                       className={cn(
-                        'site-nav-item inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[13px] font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
-                        active || menuOpen ? 'text-gold' : 'text-primary-foreground/90 hover:text-gold',
+                        'site-nav-item inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-[13px] font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark',
+                        active || menuOpen ? 'text-gold-on-dark' : 'text-primary-foreground/90 hover:text-gold-on-dark',
                       )}
                       aria-haspopup="true"
                       aria-expanded={menuOpen}
@@ -312,7 +326,7 @@ export function SiteHeader() {
                       {t(link.label, link.labelEn)}
                       <ChevronDown
                         className={cn(
-                          'size-3.5 text-gold transition-transform duration-300',
+                          'size-3.5 text-gold-on-dark transition-transform duration-200',
                           menuOpen && 'rotate-180',
                         )}
                         aria-hidden="true"
@@ -346,8 +360,8 @@ export function SiteHeader() {
                   data-active={active ? 'true' : 'false'}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'site-nav-item rounded-md px-4 py-2 text-[13px] font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
-                    active ? 'text-gold' : 'text-primary-foreground/90 hover:text-gold',
+                    'site-nav-item rounded-md px-4 py-2 text-[13px] font-bold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark',
+                    active ? 'text-gold-on-dark' : 'text-primary-foreground/90 hover:text-gold-on-dark',
                   )}
                 >
                   {t(link.label, link.labelEn)}
@@ -359,7 +373,7 @@ export function SiteHeader() {
               onMouseEnter={closeDesktopMenu}
               onFocus={closeDesktopMenu}
               aria-label={t('ค้นหา', 'Search')}
-              className="ml-2 flex size-11 items-center justify-center rounded-md text-gold transition-[background-color,transform] duration-200 hover:bg-white/10 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="ml-2 flex size-11 items-center justify-center rounded-md text-gold-on-dark transition-[background-color] duration-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark"
             >
               <Search className="size-4" aria-hidden="true" />
             </Link>
@@ -370,23 +384,23 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="max-h-[calc(100vh-8.5rem)] overflow-y-auto border-t border-gold/40 bg-white text-foreground lg:hidden"
+          className="max-h-[calc(100dvh-8.5rem)] overflow-y-auto border-t border-gold/40 bg-card text-foreground lg:hidden"
         >
           <Container className="py-6">
             <div className="mb-8 grid grid-cols-2 gap-3">
               <Link
                 href={getLocalePath(navigationCta.href, locale)}
                 onClick={closeNavigation}
-                className="flex flex-col items-center justify-center gap-2 rounded-md bg-gold p-4 text-center text-white shadow-sm transition hover:bg-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="flex flex-col items-center justify-center gap-2 rounded-lg bg-gold p-4 text-center text-white shadow-card transition hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <MessageCircle className="size-6" />
+                <LineIcon className="size-6" />
                 <span className="text-xs font-bold leading-tight">{t(navigationCta.label, navigationCta.labelEn)}</span>
               </Link>
               <a
                 href={`tel:${officeContact.phones[0].replace(/-/g, '')}`}
-                className="flex flex-col items-center justify-center gap-2 rounded-md bg-primary p-4 text-center text-white shadow-sm transition hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="flex flex-col items-center justify-center gap-2 rounded-lg bg-primary p-4 text-center text-white shadow-card transition hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark"
               >
-                <Phone className="size-6 text-gold" />
+                <Phone className="size-6 text-gold-on-dark" aria-hidden="true" />
                 <span className="text-xs font-bold leading-tight">{t('โทรด่วน', 'Call Now')}</span>
               </a>
             </div>
@@ -430,7 +444,7 @@ export function SiteHeader() {
                     href={localizedHref}
                     onClick={closeNavigation}
                     className={cn(
-                      'block rounded-sm px-4 py-3 text-sm font-semibold transition-[background-color,color] duration-200 hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+                      'block rounded-md px-4 py-3 text-sm font-semibold transition-[background-color,color] duration-200 hover:bg-secondary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
                       active ? 'bg-secondary/40 text-primary' : 'text-foreground/90',
                     )}
                   >

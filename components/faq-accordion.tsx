@@ -1,112 +1,102 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { 
-  ChevronDown, 
-  Scale, 
-  ShieldCheck, 
-  Users, 
-  Landmark, 
-  FileText, 
-  HelpCircle,
-  ClipboardCheck
-} from 'lucide-react'
+import { useId, useRef, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import type { FaqCategory } from '@/lib/data/case-categories'
 import { cn } from '@/lib/utils'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-type FAQCategory = 'civil' | 'criminal' | 'family' | 'inheritance' | 'contract' | 'general' | 'process'
-
-const categoryIcons = {
-  civil: { icon: Scale, color: 'text-blue', bg: 'bg-blue/10' },
-  criminal: { icon: ShieldCheck, color: 'text-navy', bg: 'bg-navy/10' },
-  family: { icon: Users, color: 'text-jade', bg: 'bg-jade/10' },
-  inheritance: { icon: Landmark, color: 'text-gold-ink', bg: 'bg-gold/10' },
-  contract: { icon: FileText, color: 'text-gold-ink', bg: 'bg-gold/10' },
-  general: { icon: HelpCircle, color: 'text-primary', bg: 'bg-secondary' },
-  process: { icon: ClipboardCheck, color: 'text-jade', bg: 'bg-jade/10' },
-}
-
 interface FAQItemProps {
   q: string
   a: string
-  category?: FAQCategory
+  category?: FaqCategory
   isOpen: boolean
   onClick: () => void
 }
 
-function FAQItem({ q, a, category = 'general', isOpen, onClick }: FAQItemProps) {
+function FAQItem({ q, a, isOpen, onClick }: FAQItemProps) {
   const contentRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
-  const { icon: Icon, color, bg } = categoryIcons[category] || categoryIcons.general
-  const panelId = `faq-panel-${q.slice(0, 20).replace(/\s/g, '-')}`
+  const uid = useId().replace(/:/g, '')
+  const buttonId = `faq-button-${uid}`
+  const panelId = `faq-panel-${uid}`
 
   useGSAP(() => {
+    const content = contentRef.current
+    const inner = innerRef.current
+    if (!content || !inner) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      gsap.set(content, { height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 })
+      gsap.set(inner, { y: 0, opacity: 1 })
+      return
+    }
+
     if (isOpen) {
-      gsap.to(contentRef.current, {
+      gsap.to(content, {
         height: 'auto',
-        duration: 0.5,
+        duration: 0.4,
         ease: 'power3.out',
-        opacity: 1
+        opacity: 1,
       })
-      gsap.fromTo(innerRef.current, 
-        { y: -10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, delay: 0.1, ease: 'power2.out' }
+      gsap.fromTo(
+        inner,
+        { y: -8, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, delay: 0.08, ease: 'power2.out' },
       )
     } else {
-      gsap.to(contentRef.current, {
+      gsap.to(content, {
         height: 0,
-        duration: 0.4,
+        duration: 0.32,
         ease: 'power3.inOut',
-        opacity: 0
+        opacity: 0,
       })
     }
   }, [isOpen])
 
   return (
-    <div className={cn(
-      "border-b border-border/60 last:border-0 transition-colors",
-      isOpen && "bg-secondary/20"
-    )}>
+    <div className={cn('border-b border-border last:border-0')}>
       <button
         type="button"
-        id={`faq-button-${q.slice(0, 20).replace(/\s/g, '-')}`}
+        id={buttonId}
         onClick={onClick}
-        className="flex w-full items-center gap-4 px-6 py-5 text-left group"
+        className="flex w-full items-center gap-4 rounded-md px-5 py-5 text-left transition-colors hover:bg-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-6"
         aria-expanded={isOpen}
         aria-controls={panelId}
       >
-        <div className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover:scale-110",
-          bg, color
-        )}>
-          <Icon className="size-5" />
-        </div>
-        
-        <span className={cn(
-          "flex-1 font-serif text-lg font-bold transition-colors",
-          isOpen ? "text-primary" : "text-primary/80 group-hover:text-primary"
-        )}>
+        <span
+          className={cn(
+            'flex-1 font-serif text-lg font-bold leading-snug transition-colors',
+            isOpen ? 'text-primary' : 'text-primary/85',
+          )}
+        >
           {q}
         </span>
 
-        <div className={cn(
-          "flex size-8 items-center justify-center rounded-full border border-border transition-[transform,background-color,border-color,color] duration-200",
-          isOpen ? "bg-primary border-primary text-white rotate-180" : "bg-white text-muted-foreground group-hover:border-gold group-hover:text-gold"
-        )}>
-          <ChevronDown className="size-4" />
-        </div>
+        <span
+          className={cn(
+            'flex size-8 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-200',
+            isOpen
+              ? 'rotate-180 border-primary bg-primary text-white'
+              : 'border-border bg-card text-muted-foreground',
+          )}
+          aria-hidden="true"
+        >
+          <ChevronDown className="size-4" aria-hidden="true" />
+        </span>
       </button>
 
-      <div 
-        ref={contentRef} 
+      <div
+        ref={contentRef}
         id={panelId}
         role="region"
-        aria-labelledby={`faq-button-${q.slice(0, 20).replace(/\s/g, '-')}`}
-        className="overflow-hidden h-0 opacity-0"
+        aria-labelledby={buttonId}
+        className="h-0 overflow-hidden opacity-0"
       >
-        <div ref={innerRef} className="px-20 pb-6 text-base leading-relaxed text-muted-foreground">
-          {a}
+        <div ref={innerRef} className="px-5 pb-6 text-base leading-relaxed text-muted-foreground sm:px-6 sm:pl-6">
+          <div className="max-w-[68ch]">{a}</div>
         </div>
       </div>
     </div>
@@ -116,15 +106,15 @@ function FAQItem({ q, a, category = 'general', isOpen, onClick }: FAQItemProps) 
 export function FAQAccordion({
   items,
 }: {
-  items: { q: string; a: string; category?: FAQCategory }[]
+  items: { q: string; a: string; category?: FaqCategory }[]
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
       {items.map((item, i) => (
         <FAQItem
-          key={i}
+          key={item.q}
           q={item.q}
           a={item.a}
           category={item.category}

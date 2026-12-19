@@ -39,6 +39,12 @@ export function MobileNavigationAccordion({
       if (!open) return
     }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      gsap.set(contentRef.current, { height: open ? 'auto' : 0, opacity: open ? 1 : 0 })
+      return
+    }
+
     if (open) {
       gsap.to(contentRef.current, {
         height: 'auto',
@@ -79,7 +85,7 @@ export function MobileNavigationAccordion({
         <span className={cn(active && "font-bold")}>{label}</span>
         <div className={cn(
           "flex size-7 items-center justify-center rounded-full border border-border transition-[transform,background-color,border-color,color] duration-200",
-          open ? "bg-primary border-primary text-white rotate-180" : "bg-white text-gold"
+          open ? "bg-primary border-primary text-white rotate-180" : "bg-card text-gold"
         )}>
           <ChevronDown className="size-3.5" aria-hidden="true" />
         </div>
@@ -96,16 +102,16 @@ export function MobileNavigationAccordion({
         <div ref={itemsRef} className="space-y-6 px-4 pb-8 pt-4">
           {groups.map((group) => (
             <section key={group.title}>
-              <p className="px-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-ink/70">
+              <p className="px-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-ink">
                 {t(group.title, group.titleEn)}
               </p>
-              <ul className="mt-4 grid gap-1 border-l border-gold/15 ml-2.5">
+              <ul className="mt-3 grid gap-1">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={getLocalePath(link.href, locale)}
                       onClick={onNavigate}
-                      className="block rounded-r-sm px-4 py-2.5 text-[13px] leading-tight text-foreground/85 transition-[padding-left,background-color,color] duration-200 hover:bg-gold/10 hover:pl-5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="block rounded-md px-3 py-2.5 text-[13px] font-medium leading-tight text-foreground/85 transition-colors duration-200 hover:bg-gold/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       {t(link.label, link.labelEn)}
                     </Link>
@@ -118,7 +124,7 @@ export function MobileNavigationAccordion({
             <Link
               href={getLocalePath(href, locale)}
               onClick={onNavigate}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-xs font-bold text-white shadow-sm transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-primary-dark"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-xs font-bold text-white shadow-card transition-colors duration-200 hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {t('ดูภาพรวมทั้งหมด', 'View Overview')}
             </Link>

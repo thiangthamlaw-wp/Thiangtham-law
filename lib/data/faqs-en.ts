@@ -11,12 +11,12 @@ export const englishHomeFaqs = [
   },
   {
     q: 'How does divorce work between a foreigner and a Thai spouse?',
-    a: 'Divorce can proceed by mutual consent at the District Office (Amphur) or through contested court litigation in the Juvenile and Family Court. We handle property division, child custody, and international asset protection.',
+    a: 'Divorce may proceed by mutual consent registered at the District Office or by contested litigation in the Juvenile and Family Court. Under the Civil and Commercial Code, Section 1516 sets out the grounds for divorce, Section 1522 governs division of marital property, and Section 1564 covers child maintenance. We assist with property division, child custody, and cross-border asset protection.',
     category: 'family' as const,
   },
   {
     q: 'How does inheritance and probate work for foreign estates in Thailand?',
-    a: 'Under Thai law, administering a deceased foreigner\'s estate (bank accounts, real estate, vehicles) requires filing a petition for the appointment of an Estate Administrator with the Thai Court. We assist foreign heirs through the entire probate court process.',
+    a: 'Administering a deceased person\'s estate in Thailand (bank accounts, real estate, vehicles) generally requires a petition to the Thai court for appointment of an estate administrator under the Civil and Commercial Code, Section 1711, filed as a non-contentious matter under the Civil Procedure Code, Section 188. The order of statutory heirs is set out in Sections 1629–1631 and wills are governed by Section 1656. We assist foreign heirs throughout the probate process.',
     category: 'inheritance' as const,
   },
   {
@@ -26,31 +26,13 @@ export const englishHomeFaqs = [
   },
   {
     q: 'Is there a fee for an initial consultation?',
-    a: 'No. Initial consultation is free through every channel — phone, LINE, or the website form. Fees apply only if you engage us for further legal work, and we quote them transparently before any formal engagement.',
+    a: 'No. Initial consultation is free through every channel — phone, LINE, WhatsApp, or email. Fees apply only if you engage us for further legal work, and we quote them transparently before any formal engagement.',
     category: 'general' as const,
   },
   {
     q: 'What are the office phone number and LINE ID?',
-    a: 'Call +66 82 377 2404 or +66 81 538 2404, LINE ID kasemchimphlee, WhatsApp +66 82 377 2404. Open daily 8:30 AM–5:30 PM at 1005 Moo 24, Mueang Det, Det Udom, Ubon Ratchathani 34160, Thailand.',
+    a: 'Call +66 82 377 2404, +66 92 593 3225, or +66 96 873 5848, LINE ID kasemchimphlee, WhatsApp +66 82 377 2404. Open daily 8:30 AM–5:30 PM at 1005 Moo 24, Mueang Det, Det Udom, Ubon Ratchathani 34160, Thailand.',
     category: 'general' as const,
   },
 ]
 
-
-export const englishConsultationFaqs = [
-  {
-    q: 'Does sending the form mean the office has accepted my case?',
-    a: 'No, it does not constitute acceptance of the case. Our team will review the information, contact you, and inform you of the scope of work and representation fees (only if the case proceeds) before any service agreement is made. The initial consultation itself is free.',
-    category: 'general' as const,
-  },
-  {
-    q: 'How detailed should the information be?',
-    a: 'You should describe the parties involved, key events, dates, and the help you need. There is no need to send secret information or all original documents in the first instance.',
-    category: 'process' as const,
-  },
-  {
-    q: 'Will the information sent be kept confidential?',
-    a: 'The office uses the information to evaluate and contact you as per the stated purpose and prioritizes client confidentiality.',
-    category: 'criminal' as const,
-  },
-]

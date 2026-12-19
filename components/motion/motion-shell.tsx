@@ -262,7 +262,7 @@ export function MotionShell({
             {children}
           </div>
           {footer}
-          <div className="h-16 lg:hidden" aria-hidden="true" />
+          <div className="h-[calc(4.5rem+env(safe-area-inset-bottom))] lg:hidden" aria-hidden="true" />
         </div>
       </div>
 

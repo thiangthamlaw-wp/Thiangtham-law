@@ -4,6 +4,7 @@ import { BookOpenCheck, ChevronRight, FileSearch, Gavel, Scale } from 'lucide-re
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
+import { Badge } from '@/components/ui/badge'
 import { dikaCategories, dikaKnowledge } from '@/lib/data/dika-knowledge'
 
 export const metadata: Metadata = {
@@ -73,7 +74,7 @@ export default function DikaPage() {
         <Container>
           <div className="grid gap-6 md:grid-cols-3">
             {principles.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <article key={item.title} className="rounded-xl border border-border bg-card p-6 shadow-card">
                 <item.icon className="size-7 text-gold" aria-hidden="true" />
                 <h2 className="mt-4 font-serif text-xl font-bold text-primary">{item.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.description}</p>
@@ -109,13 +110,11 @@ export default function DikaPage() {
                     <Link
                       key={entry.slug}
                       href={`/th/dika/${entry.slug}`}
-                      className="group flex items-start justify-between gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-gold/30 hover:shadow-md"
+                      className="group flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow] hover:border-gold/50 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       <div className="flex-1">
                         <div className="mb-2 flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-navy-soft px-3 py-1 text-xs font-bold text-primary">
-                            ข้อที่ {entry.no}
-                          </span>
+                          <Badge variant="neutral">ข้อที่ {entry.no}</Badge>
                           {entry.dika && (
                             <span className="text-xs font-bold text-gold-ink">{entry.dika}</span>
                           )}

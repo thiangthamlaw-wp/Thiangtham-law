@@ -47,9 +47,8 @@ import { getLegalService } from '@/lib/data/services'
 const nonLitigationSlugs = [
   'contracts',
   'business',
-  'legal-advisory',
   'tax',
-  'visa-foreign-documents'
+  'visa-foreign-documents',
 ]
 
 const litigationSlugs = [
@@ -98,10 +97,10 @@ export default function ServicesPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/th/contact"
-                className="inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-primary px-8 text-base font-bold text-white shadow-xl transition-all hover:bg-primary-dark hover:-translate-y-1"
+                className="inline-flex h-14 items-center justify-center gap-3 rounded-lg bg-primary px-7 text-base font-bold text-white shadow-card transition-colors hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               >
                 ปรึกษาเบื้องต้น
-                <ArrowRight className="size-5" />
+                <ArrowRight className="size-5" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -111,13 +110,11 @@ export default function ServicesPage() {
       {/* Main Non-Litigation Services */}
       <section className="py-24">
         <Container>
-          <div className="flex flex-col items-center text-center mb-16">
-            <span className="text-sm font-bold uppercase tracking-widest text-gold mb-4">Our Core Services</span>
+          <div className="mb-14 text-center">
             <h2 className="font-serif text-4xl font-bold text-primary md:text-5xl">ที่ปรึกษาและงานนิติกรรม</h2>
-            <div className="mt-8 h-1 w-20 bg-gold" />
           </div>
           
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {mainServices.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
@@ -131,19 +128,19 @@ export default function ServicesPage() {
           <div className="grid gap-12 lg:grid-cols-[350px_1fr]">
             <aside>
               <div className="sticky top-32">
-                <div className="inline-flex size-16 items-center justify-center rounded-2xl bg-primary text-gold mb-8">
-                  <Gavel className="size-8" />
+                <div className="mb-6 flex items-center gap-3">
+                  <Gavel className="size-5 text-gold-ink" aria-hidden="true" />
+                  <h2 className="font-serif text-3xl font-bold text-primary">งานคดีและกระบวนการศาล</h2>
                 </div>
-                <h2 className="font-serif text-3xl font-bold text-primary mb-6">งานคดีและกระบวนการศาล</h2>
                 <p className="text-lg leading-relaxed text-muted-foreground mb-10">
                   ครอบคลุมการว่าความและการต่อสู้คดีทุกประเภท โดยทีมทนายความที่มีประสบการณ์สูงในแต่ละสาขา
                 </p>
                 <Link
                   href="/th/case-studies"
-                  className="inline-flex items-center gap-2 text-primary font-bold hover:text-gold transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm text-primary font-bold transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   ดูตัวอย่างงานคดี
-                  <ArrowRight className="size-4" />
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </aside>
@@ -151,6 +148,18 @@ export default function ServicesPage() {
               {litigationServices.map((service) => (
                 <ServiceCard key={service.slug} service={service} />
               ))}
+              <Link
+                href="/th/contact"
+                className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+              >
+                <span className="font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  มีคดีที่ต้องปรึกษา?
+                </span>
+                <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                  เล่าเรื่องให้ทีมงานประเมิน
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
             </div>
           </div>
         </Container>
@@ -159,9 +168,9 @@ export default function ServicesPage() {
       {/* Fee Policy Section */}
       <section className="py-24">
         <Container>
-          <div className="rounded-[3rem] border border-border bg-white p-10 md:p-16 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 p-12 opacity-[0.03]">
-              <FileText className="size-64" />
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 shadow-card md:p-12">
+            <div className="absolute right-0 top-0 p-8 opacity-[0.04]" aria-hidden="true">
+              <FileText className="size-56" strokeWidth={1} aria-hidden="true" />
             </div>
             <div className="relative z-10">
               <SectionHeading
@@ -176,7 +185,7 @@ export default function ServicesPage() {
                   { title: 'งานทะเบียนธุรกิจ', desc: 'จดทะเบียนนิติบุคคล ภาษี และเอกสารราชการต่าง ๆ', price: 'ตามอัตราค่าธรรมเนียม' },
                   { title: 'ที่ปรึกษาประจำ', desc: 'บริการดูแลงานกฎหมายรายเดือนสำหรับนิติบุคคลและธุรกิจ', price: 'รายเดือน/รายปี' }
                 ].map((item, idx) => (
-                  <div key={idx} className="flex flex-col rounded-2xl bg-secondary/30 p-8 transition-transform hover:-translate-y-1">
+                  <div key={idx} className="flex flex-col border-t border-border pt-5">
                     <h3 className="font-serif text-xl font-bold text-primary mb-3">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-6">{item.desc}</p>
                     <p className="mt-auto font-bold text-primary">{item.price}</p>

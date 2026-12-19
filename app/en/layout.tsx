@@ -89,10 +89,10 @@ export default function EnglishLayout({
     url: 'https://www.thiangthamlaw.com/en',
     image: 'https://www.thiangthamlaw.com/law-office-hero.png',
     foundingDate: '2007',
-    numberOfEmployees: 9,
+    numberOfEmployees: 8,
     telephone: officeContact.phones[0],
     email: officeContact.email,
-    logo: 'https://www.thiangthamlaw.com/law-office-logo.svg',
+    logo: 'https://www.thiangthamlaw.com/law-office-logo.png',
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+66-82-377-2404',

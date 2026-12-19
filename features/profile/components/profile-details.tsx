@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  BriefcaseBusiness,
-  GraduationCap,
-  ListChecks,
-  Scale,
-  ShieldAlert,
-} from 'lucide-react'
+import { GraduationCap, Info } from 'lucide-react'
 import { useTranslation } from '@/lib/i18n'
 import type { Member } from '@/types/team'
 import {
@@ -32,23 +26,21 @@ export function ProfileDetails({ member }: ProfileDetailsProps) {
 
   return (
     <div className="mt-16 md:mt-24">
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
-        {/* Left Column: Role & Scope */}
-        <div className="space-y-8">
+      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-12">
           <ProfileSection
             title={t('บทบาทในสำนักงาน', 'Role in the Office')}
-            icon={<BriefcaseBusiness className="size-6 text-gold" aria-hidden="true" />}
-            className="rounded-[2rem] border border-border bg-white p-8 md:p-10 shadow-sm"
+            className="border-t border-border pt-6"
           >
-            <div className="space-y-6">
+            <div className="space-y-5">
               <p className="text-lg leading-relaxed text-muted-foreground">
                 {getProfileRoleDescription(member, locale)}
               </p>
 
               {member.experience.length > 0 && (
-                <div className="mt-6 space-y-4 border-l-4 border-gold/20 pl-6">
+                <div className="space-y-3 border-t border-border/70 pt-4">
                   {member.experience.map((experience, idx) => (
-                    <p key={idx} className="text-base font-medium text-primary/80">
+                    <p key={idx} className="text-base font-medium leading-relaxed text-primary/85">
                       {getLocalizedText(experience, locale)}
                     </p>
                   ))}
@@ -59,14 +51,13 @@ export function ProfileDetails({ member }: ProfileDetailsProps) {
 
           <ProfileSection
             title={t('ขอบเขตงานที่เกี่ยวข้อง', 'Related Work Areas')}
-            icon={<Scale className="size-6 text-gold" aria-hidden="true" />}
-            className="rounded-[2rem] border border-border bg-white p-8 md:p-10 shadow-sm"
+            className="border-t border-border pt-6"
           >
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {relatedWorkAreas.map((area) => (
                 <span
                   key={area}
-                  className="rounded-xl border border-gold/20 bg-gold/5 px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-gold/10"
+                  className="rounded-lg border border-gold/25 bg-gold/5 px-4 py-2 text-sm font-medium text-primary"
                 >
                   {area}
                 </span>
@@ -75,18 +66,16 @@ export function ProfileDetails({ member }: ProfileDetailsProps) {
           </ProfileSection>
         </div>
 
-        {/* Right Column: Education & Approach */}
-        <div className="space-y-8">
+        <div className="space-y-12">
           <ProfileSection
             title={t('ประวัติการศึกษา', 'Education')}
-            icon={<GraduationCap className="size-6 text-gold" aria-hidden="true" />}
-            className="rounded-[2rem] border border-border bg-white p-8 md:p-10 shadow-sm"
+            className="border-t border-border pt-6"
           >
-            <ul className="space-y-6">
+            <ul className="space-y-4">
               {educationItems.map((education, idx) => (
-                <li key={idx} className="flex gap-4 items-start">
-                  <div className="mt-2 size-2 shrink-0 rounded-full bg-gold" />
-                  <span className="text-base leading-relaxed text-muted-foreground font-medium">
+                <li key={idx} className="flex items-start gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
+                  <span className="text-base font-medium leading-relaxed text-muted-foreground">
                     {education}
                   </span>
                 </li>
@@ -96,36 +85,32 @@ export function ProfileDetails({ member }: ProfileDetailsProps) {
 
           <ProfileSection
             title={t('แนวทางการทำงาน', 'Working Approach')}
-            icon={<ListChecks className="size-6 text-gold" aria-hidden="true" />}
-            className="rounded-[2rem] border border-border bg-white p-8 md:p-10 shadow-sm"
+            className="border-t border-border pt-6"
           >
-            <div className="space-y-4">
+            <ol className="space-y-4">
               {workingApproach.map((item, index) => (
-                <div key={index} className="flex gap-4 items-start rounded-2xl bg-secondary/30 p-5">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-gold">
-                    {index + 1}
+                <li key={index} className="flex items-start gap-4">
+                  <span className="mt-0.5 font-serif text-lg font-bold text-gold-ink" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
                   </span>
-                  <p className="text-sm font-medium leading-relaxed text-primary/80">
+                  <p className="text-base font-medium leading-relaxed text-primary/85">
                     {item}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </ProfileSection>
         </div>
       </div>
 
-      {/* Footer Disclaimer */}
-      <div className="mt-16 rounded-[2rem] border border-gold/30 bg-gold/5 p-8 md:p-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-center">
-          <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gold text-primary">
-            <ShieldAlert className="size-8" />
-          </div>
+      <div className="mt-16 border-t border-gold/30 pt-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start">
+          <Info className="mt-0.5 size-5 shrink-0 text-gold-ink" aria-hidden="true" />
           <div className="space-y-2">
-            <h4 className="font-serif text-xl font-bold text-primary">
+            <h2 className="font-serif text-xl font-bold text-primary">
               {t('หมายเหตุและคำเตือน', 'Important Disclaimer')}
-            </h4>
-            <p className="text-base leading-relaxed text-muted-foreground">
+            </h2>
+            <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
               {t(
                 'ข้อมูลบุคลากรในหน้านี้จัดทำขึ้นเพื่อแนะนำบทบาทของทีมงานสำนักงานเท่านั้น การให้คำปรึกษาทางกฎหมายเฉพาะกรณีต้องพิจารณาจากข้อเท็จจริง เอกสาร และพยานหลักฐานที่เกี่ยวข้อง',
                 'The information on this page is provided to introduce the role of the office team. Legal advice for a specific matter depends on the relevant facts, documents, and evidence.',

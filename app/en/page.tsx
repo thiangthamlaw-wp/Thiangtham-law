@@ -1,29 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-
-export const metadata: Metadata = {
-  title: 'English Speaking Lawyer in Thailand | Tiangtham Law Office (19+ Years)',
-  description:
-    'Licensed Thai attorneys providing English-language legal services nationwide. Specialized in civil litigation, criminal defense, foreign property, inheritance & probate, and divorce in Thailand.',
-  alternates: {
-    canonical: 'https://www.thiangthamlaw.com/en',
-  },
-}
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  Building2,
-  CalendarCheck2,
-  CheckCircle2,
-  FileText,
-  Gavel,
-  Landmark,
-  MessageCircle,
-  Scale,
-  ShieldCheck,
-  UsersRound,
-  MapPin,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ArticleCard } from '@/components/article-card'
 import { CTASection } from '@/components/cta-section'
 import { Container } from '@/components/container'
@@ -35,35 +12,39 @@ import { englishLegalArticles } from '@/lib/data/articles-en'
 import { englishHomeFaqs } from '@/lib/data/faqs-en'
 import { englishLegalServices } from '@/lib/data/services-en'
 
+export const metadata: Metadata = {
+  title: 'English Speaking Lawyer in Thailand | Tiangtham Law Office (19+ Years)',
+  description:
+    'Licensed Thai attorneys providing English-language legal services nationwide. Specialized in civil litigation, criminal defense, foreign property, inheritance & probate, and divorce in Thailand.',
+  alternates: {
+    canonical: 'https://www.thiangthamlaw.com/en',
+  },
+}
+
 const servicePreviewSlugs = ['contracts', 'business', 'tax', 'visa-foreign-documents', 'labor'] as const
+
 const casePreviewItems = [
   {
-    icon: Scale,
     title: 'Civil Cases',
     description: 'Contract disputes, debt recovery, damages, and other civil claims',
   },
   {
-    icon: ShieldCheck,
     title: 'Criminal Cases',
     description: 'Investigation, complaints, defenses, and criminal procedure',
   },
   {
-    icon: UsersRound,
     title: 'Family Cases',
     description: 'Divorce, child custody, maintenance, and family property matters',
   },
   {
-    icon: Landmark,
     title: 'Inheritance Cases',
     description: 'Estate administration, wills, heir rights, and estate division',
   },
   {
-    icon: MapPin,
     title: 'Land Cases',
     description: 'Boundaries, possession, trespass, and ownership disputes',
   },
   {
-    icon: FileText,
     title: 'Cheque Cases',
     description: 'Dishonored cheques, debt recovery, and supporting documents',
   },
@@ -71,27 +52,22 @@ const casePreviewItems = [
 
 const trustIndicators = [
   {
-    icon: Building2,
     title: 'Established in 2007',
     description: 'An office with a steady practice and a clear way of working',
   },
   {
-    icon: CalendarCheck2,
     title: 'More than 19 years of experience',
     description: 'Longstanding legal practice used to assess each matter carefully',
   },
   {
-    icon: BriefcaseBusiness,
     title: 'Lawyers and consultants working as a team',
     description: 'Different roles working together to manage facts and documents',
   },
   {
-    icon: Gavel,
     title: 'Nationwide representation',
     description: 'Consultation and case support depending on the matter and location',
   },
   {
-    icon: ShieldCheck,
     title: 'Client confidentiality',
     description: 'Information and documents are handled with professional care',
   },
@@ -99,27 +75,22 @@ const trustIndicators = [
 
 const processSteps = [
   {
-    icon: MessageCircle,
     title: 'Contact the office',
-    description: 'Reach us by phone, Line, or the contact form',
+    description: 'Reach us by phone, Line, or email',
   },
   {
-    icon: FileText,
     title: 'Share the basic facts',
     description: 'Summarize the events, parties, and documents you already have',
   },
   {
-    icon: Scale,
     title: 'Review documents and evaluate the issue',
     description: 'We assess the facts, records, and relevant legal questions',
   },
   {
-    icon: BriefcaseBusiness,
     title: 'Plan the work',
     description: 'We define the scope, next steps, and documents still needed',
   },
   {
-    icon: Gavel,
     title: 'Proceed under the legal process',
     description: 'Work moves forward according to the agreed legal pathway',
   },
@@ -139,25 +110,19 @@ const servicePreviewItems = englishLegalServices.filter((service) =>
 
 export default function EnglishHomePage() {
   return (
-    <main className="overflow-x-hidden selection:bg-gold/30">
+    <main className="overflow-x-hidden">
       <HeroSection />
 
-      <div className="hidden md:block">
       <section className="py-16 md:py-20">
         <Container>
           <SectionHeading
-            align="center"
             title="What visitors can understand right away"
             description="The key facts that help people recognize the office and how it works before they make contact."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
             {trustIndicators.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-xl border border-border bg-card p-5 shadow-sm"
-              >
-                <item.icon className="size-6 text-gold" aria-hidden="true" />
-                <h2 className="mt-4 font-serif text-lg font-bold text-primary">{item.title}</h2>
+              <article key={item.title} className="border-t border-gold/50 pt-4">
+                <h2 className="font-serif text-lg font-bold leading-snug text-primary">{item.title}</h2>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
               </article>
             ))}
@@ -173,28 +138,26 @@ export default function EnglishHomePage() {
                 title="Core legal services"
                 description="Non-litigation work that helps prepare agreements, records, and legal documents before a dispute begins."
               />
-              <div className="mt-8 space-y-4 rounded-2xl border border-border bg-card p-6">
+              <div className="mt-8 border-t border-border pt-6">
                 <p className="text-sm font-semibold text-primary">
                   Common reasons people contact the office:
                 </p>
-                <ul className="space-y-3 text-sm leading-7 text-muted-foreground">
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
-                    Review drafts before signing
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
-                    Prepare business, tax, and foreign document work
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
-                    Get an initial legal pathway before taking action
-                  </li>
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+                  {[
+                    'Review drafts before signing',
+                    'Prepare business, tax, and foreign document work',
+                    'Get an initial legal pathway before taking action',
+                  ].map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
                 </ul>
-                <div className="pt-2">
+                <div className="pt-6">
                   <Link
                     href="/en/services"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:text-gold-ink"
+                    className="inline-flex items-center gap-2 rounded-sm text-sm font-bold text-primary transition-colors hover:text-gold-ink"
                   >
                     View all services
                     <ArrowRight className="size-4" aria-hidden="true" />
@@ -202,10 +165,22 @@ export default function EnglishHomePage() {
                 </div>
               </div>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               {servicePreviewItems.map((service) => (
                 <ServiceCard key={service.slug} service={service} locale="en" />
               ))}
+              <Link
+                href="/en/services"
+                className="group flex h-full min-h-[210px] flex-col justify-between rounded-xl border border-dashed border-gold/50 bg-secondary/25 p-6 transition-colors hover:border-gold hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:p-7"
+              >
+                <span className="font-serif text-2xl font-bold leading-snug text-primary transition-colors group-hover:text-gold-ink">
+                  View all services
+                </span>
+                <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                  Open services page
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
             </div>
           </div>
         </Container>
@@ -219,28 +194,24 @@ export default function EnglishHomePage() {
                 title="Case categories handled by the office"
                 description="A quick overview of the dispute and court-case categories that clients often ask about."
               />
-              <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-                <p className="text-sm leading-7 text-muted-foreground">
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="max-w-md text-sm leading-7 text-muted-foreground">
                   If your matter is already in dispute, prepare the facts, documents, and timeline first.
                   That makes the initial assessment more accurate.
                 </p>
                 <Link
                   href="/en/case-studies"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:text-gold-ink"
+                  className="mt-6 inline-flex items-center gap-2 rounded-sm text-sm font-bold text-primary transition-colors hover:text-gold-ink"
                 >
                   View case approach
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-x-8 sm:grid-cols-2">
               {casePreviewItems.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-xl border border-border bg-white p-5 shadow-sm"
-                >
-                  <item.icon className="size-6 text-gold" aria-hidden="true" />
-                  <h2 className="mt-4 font-serif text-xl font-bold text-primary">{item.title}</h2>
+                <article key={item.title} className="border-t border-border py-5">
+                  <h2 className="font-serif text-xl font-bold text-primary">{item.title}</h2>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.description}</p>
                 </article>
               ))}
@@ -253,15 +224,14 @@ export default function EnglishHomePage() {
         <Container>
           <SectionHeading
             light
-            hideDivider
             title="Why clients choose this office"
             description="The tone is measured and practical, with emphasis on facts, documents, and process rather than promotion."
           />
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-x-8 gap-y-4 border-t border-white/15 pt-6 md:grid-cols-2 lg:grid-cols-5">
             {whyPoints.map((point) => (
-              <div key={point} className="rounded-xl border border-white/10 bg-white/6 p-5">
-                <CheckCircle2 className="size-5 text-gold" aria-hidden="true" />
-                <p className="mt-4 text-sm font-medium leading-7 text-primary-foreground/85">{point}</p>
+              <div key={point} className="flex gap-3">
+                <span className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-gold-on-dark" aria-hidden="true" />
+                <p className="text-sm font-medium leading-7 text-primary-foreground/90">{point}</p>
               </div>
             ))}
           </div>
@@ -271,19 +241,20 @@ export default function EnglishHomePage() {
       <section className="bg-secondary/25 py-16 md:py-20">
         <Container>
           <SectionHeading
-            align="center"
             title="Work process"
             description="A clear sequence that helps clients understand how the office works from first contact onward."
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
-            {processSteps.map((step) => (
-              <article key={step.title} className="rounded-xl border border-border bg-card p-6 shadow-sm">
-                <step.icon className="size-6 text-gold" aria-hidden="true" />
-                <h2 className="mt-4 font-serif text-xl font-bold text-primary">{step.title}</h2>
+          <ol className="mt-10 grid gap-x-8 gap-y-8 border-t border-border pt-8 md:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step, index) => (
+              <li key={step.title}>
+                <span className="font-serif text-2xl font-bold text-gold-ink" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h2 className="mt-2 font-serif text-xl font-bold leading-snug text-primary">{step.title}</h2>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">{step.description}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
@@ -294,7 +265,10 @@ export default function EnglishHomePage() {
               title="Latest articles"
               description="Short reads that help visitors prepare before they contact the office."
             />
-            <Link href="/en/articles" className="inline-flex items-center gap-2 text-sm font-bold text-primary transition hover:text-gold-ink">
+            <Link
+              href="/en/articles"
+              className="inline-flex items-center gap-2 rounded-sm text-sm font-bold text-primary transition-colors hover:text-gold-ink"
+            >
               View all articles
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -307,25 +281,22 @@ export default function EnglishHomePage() {
         </Container>
       </section>
 
-      </div>
-
       <section className="bg-primary py-16 text-primary-foreground md:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <SectionHeading
                 light
-                hideDivider
                 title="Frequently asked questions"
                 description="Basic questions that help clients prepare the right information before their first discussion."
               />
-              <div className="mt-8 rounded-2xl border border-white/10 bg-white/6 p-6">
-                <p className="text-sm leading-7 text-primary-foreground/80">
+              <div className="mt-8 max-w-md border-t border-white/15 pt-6">
+                <p className="text-sm leading-7 text-primary-foreground/85">
                   If you are unsure where to start, call or send a Line message first.
                 </p>
                 <Link
                   href="/en/contact"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold transition hover:text-white"
+                  className="mt-6 inline-flex items-center gap-2 rounded-sm text-sm font-bold text-gold-on-dark transition-colors hover:text-white"
                 >
                   Contact the office
                   <ArrowRight className="size-4" aria-hidden="true" />

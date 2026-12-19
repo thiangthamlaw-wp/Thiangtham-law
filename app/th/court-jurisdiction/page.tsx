@@ -100,7 +100,7 @@ export default function CourtJurisdictionPage() {
         <Container>
           <div className="grid gap-6 lg:grid-cols-2">
             {courtJurisdictions.map((court) => (
-              <article key={court.court} className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+              <article key={court.court} className="rounded-xl border border-border bg-card p-6 shadow-card md:p-8">
                 <div className="flex items-center gap-3">
                   <Landmark className="size-6 text-gold" aria-hidden="true" />
                   <h2 className="font-serif text-2xl font-bold text-primary">{court.court}</h2>
@@ -163,7 +163,7 @@ export default function CourtJurisdictionPage() {
             >
               pubdata.coj.go.th/jurisdiction
             </a>{' '}
-            หรือส่งเรื่องให้สำนักงานตรวจให้ฟรีก่อนยื่นฟ้อง
+            หรือโทร/LINE ให้สำนักงานช่วยตรวจเขตศาลให้ฟรีก่อนยื่นฟ้อง
           </p>
         </Container>
       </section>
@@ -176,7 +176,7 @@ export default function CourtJurisdictionPage() {
                 คำถามเรื่องเขตศาลที่พบบ่อย
               </h2>
               <Link
-                href="/th/consultation"
+                href="/th/contact"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold transition hover:text-white"
               >
                 ให้สำนักงานตรวจเขตศาลให้ฟรี

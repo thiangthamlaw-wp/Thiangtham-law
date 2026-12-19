@@ -84,8 +84,11 @@ export function SkeletonHero() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-primary-foreground/15 bg-primary-dark/40 p-10 sm:p-12">
-            <SkeletonContactForm tone="dark" />
+          <div className="space-y-4 rounded-2xl border border-primary-foreground/15 bg-primary-dark/40 p-10 sm:p-12">
+            <SkeletonBlock className="h-5 w-32 bg-primary-foreground/12" />
+            <SkeletonBlock className="h-12 w-full bg-primary-foreground/12" rounded="rounded-lg" />
+            <SkeletonBlock className="h-24 w-full bg-primary-foreground/10" rounded="rounded-lg" />
+            <SkeletonBlock className="h-12 w-full bg-gold/25" rounded="rounded-lg" />
           </div>
         </div>
       </Container>
@@ -97,7 +100,7 @@ export function SkeletonCard({ featured = false }: { featured?: boolean }) {
   return (
     <article
       className={cn(
-        'rounded-xl border border-border bg-card p-8 shadow-sm',
+        'rounded-xl border border-border bg-card p-8 shadow-card',
         featured ? 'min-h-[340px] lg:col-span-2' : 'min-h-[260px]',
       )}
     >
@@ -116,7 +119,7 @@ export function SkeletonCard({ featured = false }: { featured?: boolean }) {
 
 export function SkeletonArticle() {
   return (
-    <article className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+    <article className="rounded-xl border border-border bg-card p-8 shadow-card">
       <SkeletonBlock className="h-8 w-32 bg-gold/15" rounded="rounded-full" />
       <div className="mt-8 space-y-4">
         <SkeletonBlock className="h-7 w-full bg-secondary" />
@@ -151,7 +154,7 @@ export function SkeletonTeam() {
               ))}
             </div>
           </div>
-          <SkeletonBlock className="min-h-[420px] bg-primary/90" rounded="rounded-3xl" />
+          <SkeletonBlock className="min-h-[420px] bg-primary/90" rounded="rounded-2xl" />
         </div>
       </Container>
     </section>
@@ -160,7 +163,7 @@ export function SkeletonTeam() {
 
 export function SkeletonTestimonial() {
   return (
-    <article className="rounded-2xl border border-border bg-card p-10 shadow-sm">
+    <article className="rounded-2xl border border-border bg-card p-10 shadow-card">
       <SkeletonBlock className="size-12 bg-secondary" rounded="rounded-xl" />
       <div className="mt-8 flex gap-2">
         {Array.from({ length: 5 }).map((_, index) => (
@@ -177,25 +180,6 @@ export function SkeletonTestimonial() {
         <SkeletonBlock className="mt-3 h-4 w-28" />
       </div>
     </article>
-  )
-}
-
-export function SkeletonContactForm({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
-  const dark = tone === 'dark'
-  const blockClass = dark ? 'bg-primary-foreground/12' : undefined
-
-  return (
-    <div className="grid gap-5">
-      <SkeletonBlock className={cn('h-12 w-full', blockClass)} rounded="rounded-lg" />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <SkeletonBlock className={cn('h-20 w-full', blockClass)} />
-        <SkeletonBlock className={cn('h-20 w-full', blockClass)} />
-      </div>
-      <SkeletonBlock className={cn('h-20 w-full', blockClass)} />
-      <SkeletonBlock className={cn('h-36 w-full', blockClass)} />
-      <SkeletonBlock className={cn('h-6 w-10/12', blockClass)} />
-      <SkeletonBlock className={cn('h-14 w-full', dark ? 'bg-gold/25' : 'bg-primary/15')} rounded="rounded-lg" />
-    </div>
   )
 }
 
@@ -341,7 +325,7 @@ export function SkeletonProfilePage() {
 
         <Container className="mt-12 md:mt-20">
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-20">
-            <SkeletonBlock className="aspect-[4/5] w-full bg-secondary shadow-2xl md:sticky md:top-32" rounded="rounded-2xl" />
+            <SkeletonBlock className="aspect-[4/5] w-full bg-secondary shadow-card md:sticky md:top-32" rounded="rounded-2xl" />
 
             <div>
               <SkeletonBlock className="h-4 w-56 bg-gold/20" />

@@ -21,12 +21,12 @@ export function CompactMemberCard({ member, className }: CompactMemberCardProps)
     <Link
       href={getTeamProfileHref(member.slug, locale)}
       className={cn(
-        'group flex h-full items-start justify-between gap-5 rounded-xl border border-white/10 bg-white/8 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:bg-white/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-primary',
+        'group flex h-full items-start justify-between gap-5 rounded-xl border border-white/15 bg-white/5 p-6 text-left transition-colors duration-200 hover:border-gold-on-dark/50 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-on-dark focus-visible:ring-offset-4 focus-visible:ring-offset-primary',
         className,
       )}
     >
       <div>
-        <p className="text-[11px] font-black uppercase tracking-[0.22em] text-gold">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-on-dark">
           {role}
         </p>
         <h3 className="mt-3 font-serif text-xl font-bold text-white">
@@ -34,7 +34,7 @@ export function CompactMemberCard({ member, className }: CompactMemberCardProps)
         </h3>
       </div>
       <ArrowUpRight
-        className="mt-1 size-5 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+        className="mt-1 size-5 shrink-0 text-gold-on-dark transition-transform duration-200 group-hover:translate-x-0.5 group-"
         aria-hidden="true"
       />
     </Link>

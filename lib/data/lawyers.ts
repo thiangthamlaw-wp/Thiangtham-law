@@ -114,24 +114,6 @@ export const lawyers: Lawyer[] = [
     image: '/staff/thanthanat-settamat.svg',
   },
   {
-    slug: 'kachapol-srilapsri',
-    name: 'นายกชพล ศรีลับศรี',
-    nameEn: 'Mr. Kachapol Srilapsri',
-    role: 'ทนายความ',
-    roleEn: 'Attorney-at-Law',
-    education: [
-      {
-        degree: 'นิติศาสตรบัณฑิต (น.บ.), มหาวิทยาลัยราชธานี',
-        degreeEn: 'Bachelor of Laws (LL.B.), Ratchathani University',
-      },
-      {
-        degree: 'นิติศาสตรมหาบัณฑิต (น.ม.), มหาวิทยาลัยรามคำแหง',
-        degreeEn: 'Master of Laws (LL.M.), Ramkhamhaeng University',
-      }
-    ],
-    image: '/staff/kachapol-sri.svg',
-  },
-  {
     slug: 'pharadon-nonsri',
     name: 'นายภราดล นนทศรี',
     nameEn: 'Mr. Pharadon Nonsri',

@@ -1,11 +1,12 @@
 import { serviceMenuLinks } from '@/lib/data/navigation'
+import type { ServiceIconKey } from '@/lib/service-icons'
 
 export type LegalService = {
   slug: string
   title: string
   description: string
   overview: string
-  icon: string
+  icon: ServiceIconKey
   topics: string[]
   help: string[]
   documentsToPrepare: string[]

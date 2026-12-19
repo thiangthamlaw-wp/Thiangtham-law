@@ -92,6 +92,21 @@ const nextConfig = {
         destination: '/th',
         permanent: true,
       },
+      {
+        source: '/consultation',
+        destination: '/th/contact',
+        permanent: true,
+      },
+      {
+        source: '/th/consultation',
+        destination: '/th/contact',
+        permanent: true,
+      },
+      {
+        source: '/en/consultation',
+        destination: '/en/contact',
+        permanent: true,
+      },
     ]
   },
 }

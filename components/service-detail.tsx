@@ -1,8 +1,10 @@
-import { CheckCircle2, FileText, Info, SearchCheck } from 'lucide-react'
+import { CheckCircle2, FileText, Info } from 'lucide-react'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { PageHero } from '@/components/page-hero'
+import { LegalBasisList } from '@/components/legal-basis-list'
 import type { LegalService } from '@/lib/data/services'
+import { serviceLegalBasis } from '@/lib/data/legal-basis'
 
 export function ServiceDetail({
   service,
@@ -14,12 +16,14 @@ export function ServiceDetail({
   const isEnglish = locale === 'en'
   const homeHref = isEnglish ? '/en' : '/'
   const servicesHref = isEnglish ? '/en/services' : '/services'
+  const legalBasis = (serviceLegalBasis[service.slug] ?? { th: [], en: [] })[locale]
 
   return (
     <main>
       <PageHero
         title={service.title}
         description={service.description}
+        locale={locale}
         crumbs={[
           { href: homeHref, label: isEnglish ? 'Home' : 'หน้าแรก' },
           { href: servicesHref, label: isEnglish ? 'Legal Services' : 'บริการกฎหมาย' },
@@ -29,29 +33,29 @@ export function ServiceDetail({
 
       <section className="py-14 md:py-20">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
+          <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
             <div className="space-y-8">
-              <section aria-label={isEnglish ? 'Summary' : 'สรุปสั้น'} className="rounded-2xl border border-gold/40 bg-secondary/70 p-6 md:p-8">
-                <h2 className="font-serif text-2xl font-bold text-burgundy">
-                  {isEnglish ? 'TL;DR' : 'สรุปสั้น'}
-                </h2>
-                <p className="mt-4 leading-8 text-muted-foreground">
+              <section aria-label={isEnglish ? 'Summary' : 'สรุปสั้น'} className="border-t border-gold pt-4">
+                <p className="text-sm font-semibold text-muted-foreground">
+                  {isEnglish ? 'In short' : 'สรุปสั้น'}
+                </p>
+                <p className="mt-2 max-w-3xl leading-8 text-primary">
                   {isEnglish
                     ? `Thiangtham Law Office (19+ years) advises and represents clients in ${service.title} across Thailand. Send your facts and documents for an initial assessment before filing or responding. Call +66 82 377 2404`
                     : `สำนักกฎหมายเที่ยงธรรมทนายความ (ประสบการณ์กว่า 19 ปี) ให้คำปรึกษาและรับว่าความเรื่อง${service.title}ทั่วราชอาณาจักร ส่งข้อเท็จจริงและเอกสารเพื่อประเมินเบื้องต้นก่อนฟ้องหรือต่อสู้คดี โทร 082-377-2404`}
                 </p>
               </section>
 
-              <section className="rounded-2xl border border-border bg-card p-6 md:p-8">
-                <h2 className="font-serif text-2xl font-bold text-burgundy">
+              <section className="border-t border-border pt-6">
+                <h2 className="font-serif text-2xl font-bold text-primary">
                   {isEnglish ? 'Service Overview' : 'ภาพรวมบริการ'}
                 </h2>
-                <p className="mt-4 leading-8 text-muted-foreground">{service.overview}</p>
+                <p className="mt-4 max-w-[68ch] leading-8 text-muted-foreground">{service.overview}</p>
               </section>
 
-              <section aria-label={isEnglish ? 'Plaintiff and defendant' : 'ฝั่งโจทก์และจำเลย'} className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-gold/40 bg-secondary/70 p-5">
-                  <h3 className="font-serif text-lg font-bold text-burgundy">
+              <section aria-label={isEnglish ? 'Plaintiff and defendant' : 'ฝั่งโจทก์และจำเลย'} className="grid gap-x-8 gap-y-8 border-t border-border pt-6 sm:grid-cols-2">
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-primary">
                     {isEnglish ? 'Plaintiff: want to file suit?' : `ฝั่งโจทก์: อยากฟ้อง${service.title}?`}
                   </h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">
@@ -60,8 +64,8 @@ export function ServiceDetail({
                       : 'ทีมงานตรวจข้อเท็จจริงและพยานหลักฐาน ร่างคำฟ้อง ยื่นฟ้องต่อศาลที่มีเขตอำนาจ และดำเนินคดีตั้งแต่ไกล่เกลี่ย สืบพยาน จนถึงบังคับคดี'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-gold/40 bg-secondary/70 p-5">
-                  <h3 className="font-serif text-lg font-bold text-burgundy">
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-primary">
                     {isEnglish ? 'Defendant: being sued?' : `ฝั่งจำเลย: โดนฟ้อง${service.title}?`}
                   </h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">
@@ -72,51 +76,47 @@ export function ServiceDetail({
                 </div>
               </section>
 
-              <section>
-                <div className="flex items-center gap-3">
-                  <SearchCheck className="size-6 text-gold" aria-hidden="true" />
-                  <h2 className="font-serif text-2xl font-bold text-burgundy">
-                    {isEnglish ? 'Common Legal Issues' : 'ปัญหาที่พบบ่อย'}
-                  </h2>
-                </div>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <section className="border-t border-border pt-6">
+                <h2 className="font-serif text-2xl font-bold text-primary">
+                  {isEnglish ? 'Common Legal Issues' : 'ปัญหาที่พบบ่อย'}
+                </h2>
+                <ul className="mt-5 divide-y divide-border border-t border-border">
                   {service.topics.map((topic) => (
-                    <div key={topic} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
-                      <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-burgundy" aria-hidden="true" />
-                      <p className="text-sm leading-6">{topic}</p>
-                    </div>
+                    <li key={topic} className="flex items-start gap-3 py-3 text-sm leading-6 text-foreground/90">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-gold-ink" aria-hidden="true" />
+                      <span>{topic}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
 
+              <LegalBasisList entries={legalBasis} locale={locale} className="mt-4 border-t border-border pt-8" />
+
               {service.note && (
-                <section className="rounded-2xl border border-gold/40 bg-secondary/70 p-6">
-                  <div className="flex items-center gap-3">
-                    <Info className="size-5 text-burgundy" aria-hidden="true" />
-                    <h2 className="font-serif text-xl font-bold text-burgundy">{service.noteTitle}</h2>
+                <section className="mt-4 border-t border-border pt-8">
+                  <div className="flex items-center gap-2.5">
+                    <Info className="size-5 shrink-0 text-gold-ink" aria-hidden="true" />
+                    <h2 className="font-serif text-xl font-bold text-primary">{service.noteTitle}</h2>
                   </div>
-                  <p className="mt-3 leading-7 text-muted-foreground">{service.note}</p>
+                  <p className="mt-3 max-w-[68ch] leading-7 text-muted-foreground">{service.note}</p>
                 </section>
               )}
 
-              <section aria-label={isEnglish ? 'Frequently asked questions' : 'คำถามที่พบบ่อย'}>
-                <div className="flex items-center gap-3">
-                  <Info className="size-6 text-gold" aria-hidden="true" />
-                  <h2 className="font-serif text-2xl font-bold text-burgundy">
-                    {isEnglish ? 'Frequently Asked Questions' : 'คำถามที่พบบ่อย'}
-                  </h2>
-                </div>
-                <div className="mt-5 space-y-3">
-                  <details className="rounded-xl border border-border bg-card p-5">
-                    <summary className="cursor-pointer font-semibold leading-7">
+              <section aria-label={isEnglish ? 'Frequently asked questions' : 'คำถามที่พบบ่อย'} className="mt-4 border-t border-border pt-8">
+                <h2 className="font-serif text-2xl font-bold text-primary">
+                  {isEnglish ? 'Frequently Asked Questions' : 'คำถามที่พบบ่อย'}
+                </h2>
+                <div className="mt-5 divide-y divide-border border-y border-border">
+                  <details className="group py-4">
+                    <summary className="cursor-pointer list-none font-semibold leading-7 text-primary marker:hidden">
                       {isEnglish
                         ? `What documents should I prepare for ${service.title}?`
                         : `ต้องเตรียมเอกสารอะไรก่อนปรึกษาเรื่อง${service.title}?`}
                     </summary>
                     <p className="mt-3 text-sm leading-7 text-muted-foreground">{service.documentsToPrepare.join(' ')}</p>
                   </details>
-                  <details className="rounded-xl border border-border bg-card p-5">
-                    <summary className="cursor-pointer font-semibold leading-7">
+                  <details className="group py-4">
+                    <summary className="cursor-pointer list-none font-semibold leading-7 text-primary marker:hidden">
                       {isEnglish ? 'How much does it cost?' : 'ค่าบริการคิดอย่างไร?'}
                     </summary>
                     <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -125,8 +125,8 @@ export function ServiceDetail({
                         : 'ปรึกษาเบื้องต้นฟรี ส่วนค่าบริการรับว่าความขึ้นอยู่กับประเภทเรื่อง ความซับซ้อนของข้อเท็จจริง เอกสาร ชั้นศาล และขอบเขตงานที่ตกลงกัน ทีมงานจะแจ้งก่อนเริ่มงานทุกครั้ง'}
                     </p>
                   </details>
-                  <details className="rounded-xl border border-border bg-card p-5">
-                    <summary className="cursor-pointer font-semibold leading-7">
+                  <details className="group py-4">
+                    <summary className="cursor-pointer list-none font-semibold leading-7 text-primary marker:hidden">
                       {isEnglish ? 'Do you take cases outside Ubon Ratchathani?' : 'รับทำคดีต่างจังหวัดหรือไม่?'}
                     </summary>
                     <p className="mt-3 text-sm leading-7 text-muted-foreground">
@@ -138,32 +138,32 @@ export function ServiceDetail({
                 </div>
               </section>
 
-              <section className="rounded-2xl bg-burgundy p-6 text-burgundy-foreground md:p-8">
-                <h2 className="font-serif text-2xl font-bold text-gold">
+              <section className="mt-4 rounded-2xl bg-primary p-6 text-primary-foreground md:p-8">
+                <h2 className="font-serif text-2xl font-bold text-gold-on-dark">
                   {isEnglish ? 'How Our Office Can Help' : 'สำนักงานช่วยอะไรได้บ้าง'}
                 </h2>
-                <div className="mt-5 grid gap-4">
+                <ul className="mt-5 grid gap-4">
                   {service.help.map((item) => (
-                    <div key={item} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
-                      <p className="leading-7 text-burgundy-foreground/85">{item}</p>
-                    </div>
+                    <li key={item} className="flex items-start gap-3">
+                      <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-gold-on-dark" aria-hidden="true" />
+                      <p className="leading-7 text-primary-foreground/90">{item}</p>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </section>
             </div>
 
-            <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm lg:sticky lg:top-28">
-              <div className="flex items-center gap-3">
-                <FileText className="size-6 text-gold" aria-hidden="true" />
-                <h2 className="font-serif text-xl font-bold text-burgundy">
+            <aside className="h-fit border-t-2 border-gold pt-5 lg:sticky lg:top-28">
+              <div className="flex items-center gap-2.5">
+                <FileText className="size-5 shrink-0 text-gold-ink" aria-hidden="true" />
+                <h2 className="font-serif text-xl font-bold text-primary">
                   {isEnglish ? 'Documents to Prepare' : 'เอกสารที่ควรเตรียม'}
                 </h2>
               </div>
               <ul className="mt-5 space-y-4">
                 {service.documentsToPrepare.map((document) => (
                   <li key={document} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                     {document}
                   </li>
                 ))}

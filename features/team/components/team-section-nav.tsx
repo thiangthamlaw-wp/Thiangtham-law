@@ -24,7 +24,7 @@ export function TeamSectionNav({
     <nav
       aria-label={t('เมนูลัดรายชื่อทีมงาน', 'Team section navigation')}
       className={cn(
-        'sticky top-20 z-30 border-b border-gold/20 bg-ivory/95 py-4 backdrop-blur-md md:top-24',
+        'sticky top-20 z-30 border-b border-border bg-ivory py-4 md:top-24',
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function TeamSectionNav({
             <button
               type="button"
               onClick={onSelectAll}
-              className="shrink-0 text-[11px] font-black uppercase tracking-[0.2em] text-primary/45 transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+              className="shrink-0 rounded-sm px-1 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
             >
               {t('ทั้งหมด', 'All')}
             </button>
@@ -44,7 +44,7 @@ export function TeamSectionNav({
               key={section.id}
               type="button"
               onClick={() => onSelect(section.id)}
-              className="shrink-0 text-[11px] font-black uppercase tracking-[0.2em] text-primary transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+              className="shrink-0 rounded-sm px-1 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-primary transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
             >
               {getLocalizedText(section.label, locale)}
             </button>

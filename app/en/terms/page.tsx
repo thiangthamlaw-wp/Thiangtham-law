@@ -66,7 +66,7 @@ export default function EnglishTermsPage() {
               4. Contact and Case Acceptance
             </h2>
             <p>
-              Submitting a message through the contact form on this website does not
+              Contacting the office through the channels shown on this website does not
               establish a lawyer-client relationship. A formal engagement is only created
               once both parties have agreed to the scope of work and a written engagement
               letter has been signed.
