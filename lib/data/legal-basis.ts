@@ -207,4 +207,18 @@ export const articleCategoryLegalBasis: Partial<Record<ArticleCategoryKey, Local
   cheque: serviceLegalBasis.cheque,
   contracts: serviceLegalBasis.contracts,
   labor: serviceLegalBasis.labor,
+  'lawyer-guide': {
+    th: [
+      { ref: 'พ.ร.บ.ทนายความ พ.ศ. 2528 มาตรา 27 และ 51', note: 'อำนาจหน้าที่ของคณะกรรมการสภาทนายความในการออกข้อบังคับมรรยาท และหน้าที่ของทนายความในการปฏิบัติตามข้อบังคับมรรยาททนายความ' },
+      { ref: 'ประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 150', note: 'นิติกรรมที่มีวัตถุประสงค์ขัดต่อความสงบเรียบร้อยหรือศีลธรรมอันดีของประชาชนเป็นโมฆะ' },
+      { ref: 'ประมวลกฎหมายแพ่งและพาณิชย์ มาตรา 587 และ 797', note: 'สัญญาจ้างทำของและสัญญาตัวแทนซึ่งเกี่ยวกับขอบเขตการทำงานของทนายความ' },
+      { ref: 'ประมวลกฎหมายวิธีพิจารณาความแพ่ง มาตรา 60', note: 'การตั้งแต่งทนายความให้ว่าความและดำเนินกระบวนพิจารณาแทนคู่ความ' },
+    ],
+    en: [
+      { ref: 'Lawyers Act B.E. 2528 (1985), Sections 27 and 51', note: 'Powers of the Lawyers Council board to issue ethics regulations and a lawyer’s duty to comply with them' },
+      { ref: 'Civil and Commercial Code, Section 150', note: 'A juristic act contrary to public order or good morals is void' },
+      { ref: 'Civil and Commercial Code, Sections 587 and 797', note: 'Hire-of-work and agency contracts, relevant to the scope of a lawyer’s engagement' },
+      { ref: 'Civil Procedure Code, Section 60', note: 'Appointment of a lawyer to conduct proceedings on behalf of a party' },
+    ],
+  },
 }

@@ -1,43 +1,112 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
+import { LegalGuidePage } from '@/components/legal-guide-page'
 import { PageHero } from '@/components/page-hero'
 import { englishLegalArticles, getEnglishLegalArticle } from '@/lib/data/articles-en'
 import type { ArticleCategoryKey } from '@/lib/data/articles'
+import { getLegalGuide, legalGuideSlugs } from '@/lib/data/legal-guides'
 
-const categories: Record<string, { title: string; description: string; articleCategoryKey?: ArticleCategoryKey }> = {
-  'civil-law': { title: 'Civil Law', description: 'Rights, obligations, contracts, debts, wrongful acts, and private disputes.', articleCategoryKey: 'civil' },
-  'criminal-law': { title: 'Criminal Law', description: 'General information for complainants, accused persons, defendants, and criminal procedure.', articleCategoryKey: 'criminal' },
-  'family-law': { title: 'Family Law', description: 'Divorce, marital property, children, maintenance, and family disputes.', articleCategoryKey: 'family' },
-  'inheritance-law': { title: 'Inheritance Law', description: 'Heirs, wills, estate administrators, and distribution of estate assets.', articleCategoryKey: 'inheritance' },
-  'land-law': { title: 'Land Law', description: 'Ownership, possession, leases, boundaries, access rights, and land disputes.', articleCategoryKey: 'land' },
-  'hiring-lawyer': { title: 'Guide to Hiring a Lawyer', description: 'How to prepare information, ask questions, and understand the scope of legal work.', articleCategoryKey: 'lawyer-guide' },
-  'litigation-guide': { title: 'Litigation Guide', description: 'Organizing facts, documents, evidence, and legal issues before or during litigation.' },
-  'court-process': { title: 'Court Process', description: 'An overview from receiving court papers through hearings, evidence, and judgment.' },
-  'legal-documents': { title: 'Legal Document Preparation', description: 'How to gather, check, and organize documents for consultation or court proceedings.' },
+const BASE_URL = 'https://www.thiangthamlaw.com'
+
+const categories: Record<
+  string,
+  { title: string; description: string; articleCategoryKey?: ArticleCategoryKey }
+> = {
+  'civil-law': {
+    title: 'Civil Law',
+    description: 'Rights, obligations, contracts, debts, wrongful acts, and private disputes.',
+    articleCategoryKey: 'civil',
+  },
+  'criminal-law': {
+    title: 'Criminal Law',
+    description: 'General information for complainants, accused persons, defendants, and criminal procedure.',
+    articleCategoryKey: 'criminal',
+  },
+  'family-law': {
+    title: 'Family Law',
+    description: 'Divorce, marital property, children, maintenance, and family disputes.',
+    articleCategoryKey: 'family',
+  },
+  'inheritance-law': {
+    title: 'Inheritance Law',
+    description: 'Heirs, wills, estate administrators, and distribution of estate assets.',
+    articleCategoryKey: 'inheritance',
+  },
+  'land-law': {
+    title: 'Land Law',
+    description: 'Ownership, possession, leases, boundaries, access rights, and land disputes.',
+    articleCategoryKey: 'land',
+  },
+  'litigation-guide': {
+    title: 'Litigation Guide',
+    description: 'Organizing facts, documents, evidence, and legal issues before or during litigation.',
+  },
+  'court-process': {
+    title: 'Court Process',
+    description: 'An overview from receiving court papers through hearings, evidence, and judgment.',
+  },
+  'legal-documents': {
+    title: 'Legal Document Preparation',
+    description: 'How to gather, check, and organize documents for consultation or court proceedings.',
+  },
 }
 
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return Object.keys(categories).map((slug) => ({ slug }))
+  return Array.from(new Set([...Object.keys(categories), ...legalGuideSlugs])).map((slug) => ({
+    slug,
+  }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const category = categories[slug as keyof typeof categories]
+  const url = `${BASE_URL}/en/legal-knowledge/${slug}`
+  const thUrl = `${BASE_URL}/th/legal-knowledge/${slug}`
+  const guide = getLegalGuide(slug)
+
+  if (guide) {
+    const content = guide.content.en
+    const title = content.metaTitle
+    return {
+      title,
+      description: content.metaDescription,
+      keywords: content.keywords,
+      authors: [{ name: 'Thiangtham Law Office' }],
+      alternates: {
+        canonical: url,
+        languages: { 'th-TH': thUrl, 'en-US': url, 'x-default': thUrl },
+      },
+      openGraph: {
+        title,
+        description: content.metaDescription,
+        url,
+        siteName: 'Thiangtham Law Office',
+        locale: 'en_US',
+        type: 'article',
+        images: [{ url: '/law-office-hero.png', width: 1200, height: 630, alt: content.title }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description: content.metaDescription,
+        images: ['/law-office-hero.png'],
+      },
+    }
+  }
+
+  const category = categories[slug]
   return category
     ? {
         title: category.title,
         description: category.description,
         alternates: {
-          canonical: `https://www.thiangthamlaw.com/en/legal-knowledge/${slug}`,
-          languages: {
-            'th-TH': `https://www.thiangthamlaw.com/th/legal-knowledge/${slug}`,
-            'en-US': `https://www.thiangthamlaw.com/en/legal-knowledge/${slug}`,
-          },
+          canonical: url,
+          languages: { 'th-TH': thUrl, 'en-US': url, 'x-default': thUrl },
         },
       }
     : { title: 'Category Not Found' }
@@ -45,7 +114,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EnglishLegalKnowledgeCategoryPage({ params }: Props) {
   const { slug } = await params
-  const category = categories[slug as keyof typeof categories]
+  const guide = getLegalGuide(slug)
+  if (guide) {
+    return <LegalGuidePage guide={guide} locale="en" />
+  }
+
+  const category = categories[slug]
   if (!category) {
     if (getEnglishLegalArticle(slug)) {
       redirect(`/en/articles/${slug}`)
@@ -55,7 +129,7 @@ export default async function EnglishLegalKnowledgeCategoryPage({ params }: Prop
 
   const filteredArticles = category.articleCategoryKey
     ? englishLegalArticles.filter((article) => article.categoryKey === category.articleCategoryKey)
-    : englishLegalArticles
+    : englishLegalArticles.slice(0, 3)
 
   return (
     <main>
@@ -67,10 +141,22 @@ export default async function EnglishLegalKnowledgeCategoryPage({ params }: Prop
           { href: '/en/legal-knowledge', label: 'Legal Knowledge' },
           { label: category.title },
         ]}
+        locale="en"
       />
       <section className="py-14 md:py-20">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-serif text-2xl font-bold text-primary md:text-3xl">
+              {category.articleCategoryKey ? 'Articles in this category' : 'Suggested articles'}
+            </h2>
+            <Link
+              href="/en/articles"
+              className="rounded-sm text-sm font-bold text-primary transition-colors hover:text-gold-ink"
+            >
+              View all articles
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredArticles.map((article) => (
               <ArticleCard key={article.slug} article={article} locale="en" />
             ))}

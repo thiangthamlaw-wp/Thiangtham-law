@@ -5,81 +5,141 @@ import { ExternalLink } from 'lucide-react'
 import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
+import { LegalGuidePage } from '@/components/legal-guide-page'
 import { PageHero } from '@/components/page-hero'
-import { getLegalArticle, legalArticles } from '@/lib/data/articles'
+import { getLegalArticle, legalArticles, type ArticleCategoryKey } from '@/lib/data/articles'
+import { getLegalGuide, legalGuideSlugs } from '@/lib/data/legal-guides'
 import {
   getAgencyById,
   legalStatutes,
   type LawCategoryKey,
 } from '@/lib/data/legal-statutes'
 
+const BASE_URL = 'https://www.thiangthamlaw.com'
+
 const categories = {
   'civil-law': {
     title: 'กฎหมายแพ่ง',
     description: 'ความรู้เกี่ยวกับสิทธิ หน้าที่ สัญญา หนี้ ละเมิด และข้อพิพาทระหว่างบุคคล',
     lawCategory: 'civil',
+    articleCategoryKey: 'civil',
   },
   'criminal-law': {
     title: 'กฎหมายอาญา',
     description: 'ข้อมูลเบื้องต้นเกี่ยวกับสิทธิของผู้เสียหาย ผู้ต้องหา จำเลย และขั้นตอนคดีอาญา',
     lawCategory: 'criminal',
+    articleCategoryKey: 'criminal',
   },
   'family-law': {
     title: 'กฎหมายครอบครัว',
     description: 'ความรู้เกี่ยวกับการหย่า สินสมรส บุตร ค่าอุปการะ และข้อพิพาทในครอบครัว',
     lawCategory: 'family',
+    articleCategoryKey: 'family',
   },
   'inheritance-law': {
     title: 'กฎหมายมรดก',
     description: 'ข้อมูลเกี่ยวกับทายาท พินัยกรรม ผู้จัดการมรดก และการแบ่งทรัพย์มรดก',
     lawCategory: 'inheritance',
+    articleCategoryKey: 'inheritance',
   },
   'land-law': {
     title: 'กฎหมายที่ดิน',
     description: 'ความรู้เกี่ยวกับกรรมสิทธิ์ การครอบครอง การเช่า และข้อพิพาทเรื่องที่ดิน',
     lawCategory: 'land',
-  },
-  'hiring-lawyer': {
-    title: 'คู่มือว่าจ้างทนาย',
-    description: 'แนวทางเตรียมข้อมูล ตั้งคำถาม และทำความเข้าใจขอบเขตงานก่อนว่าจ้างทนายความ',
-    lawCategory: null,
+    articleCategoryKey: 'land',
   },
   'litigation-guide': {
     title: 'เทคนิคการต่อสู้คดี',
     description: 'หลักคิดเบื้องต้นในการจัดข้อเท็จจริง เอกสาร พยานหลักฐาน และประเด็นข้อกฎหมาย',
     lawCategory: 'procedure',
+    articleCategoryKey: null,
   },
   'court-process': {
     title: 'ขั้นตอนขึ้นศาล',
     description: 'ภาพรวมขั้นตอนตั้งแต่ได้รับหมาย นัดพิจารณา สืบพยาน ไปจนถึงคำพิพากษา',
     lawCategory: 'procedure',
+    articleCategoryKey: null,
   },
   'legal-documents': {
     title: 'การเตรียมเอกสารคดี',
     description: 'แนวทางรวบรวม ตรวจสอบ และจัดลำดับเอกสารเพื่อใช้ขอคำปรึกษาหรือดำเนินคดี',
     lawCategory: null,
+    articleCategoryKey: null,
   },
 } as const satisfies Record<
   string,
-  { title: string; description: string; lawCategory: LawCategoryKey | null }
+  {
+    title: string
+    description: string
+    lawCategory: LawCategoryKey | null
+    articleCategoryKey: ArticleCategoryKey | null
+  }
 >
 
 type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return Object.keys(categories).map((slug) => ({ slug }))
+  return Array.from(new Set([...Object.keys(categories), ...legalGuideSlugs])).map((slug) => ({
+    slug,
+  }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
+  const url = `${BASE_URL}/th/legal-knowledge/${slug}`
+  const enUrl = `${BASE_URL}/en/legal-knowledge/${slug}`
+  const guide = getLegalGuide(slug)
+
+  if (guide) {
+    const content = guide.content.th
+    const title = content.metaTitle
+    return {
+      title,
+      description: content.metaDescription,
+      keywords: content.keywords,
+      authors: [{ name: 'สำนักกฎหมายเที่ยงธรรมทนายความ' }],
+      alternates: {
+        canonical: url,
+        languages: { 'th-TH': url, 'en-US': enUrl, 'x-default': url },
+      },
+      openGraph: {
+        title,
+        description: content.metaDescription,
+        url,
+        siteName: 'สำนักกฎหมายเที่ยงธรรมทนายความ',
+        locale: 'th_TH',
+        type: 'article',
+        images: [{ url: '/law-office-hero.png', width: 1200, height: 630, alt: content.title }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description: content.metaDescription,
+        images: ['/law-office-hero.png'],
+      },
+    }
+  }
+
   const category = categories[slug as keyof typeof categories]
   return category
-    ? { title: `${category.title} | กฎหมายน่ารู้`, description: category.description }
+    ? {
+        title: `${category.title} | กฎหมายน่ารู้`,
+        description: category.description,
+        alternates: {
+          canonical: url,
+          languages: { 'th-TH': url, 'en-US': enUrl, 'x-default': url },
+        },
+      }
     : { title: 'ไม่พบหมวดกฎหมาย' }
 }
 
 export default async function LegalKnowledgeCategoryPage({ params }: Props) {
   const { slug } = await params
+  const guide = getLegalGuide(slug)
+  if (guide) {
+    return <LegalGuidePage guide={guide} locale="th" />
+  }
+
   const category = categories[slug as keyof typeof categories]
   if (!category) {
     if (getLegalArticle(slug)) {
@@ -92,6 +152,9 @@ export default async function LegalKnowledgeCategoryPage({ params }: Props) {
   const statutes = lawCategory
     ? legalStatutes.filter((statute) => statute.categories.includes(lawCategory))
     : []
+  const categoryArticles = category.articleCategoryKey
+    ? legalArticles.filter((article) => article.categoryKey === category.articleCategoryKey)
+    : legalArticles.slice(0, 3)
 
   return (
     <main>
@@ -183,9 +246,19 @@ export default async function LegalKnowledgeCategoryPage({ params }: Props) {
 
       <section className="py-14 md:py-20">
         <Container>
-          <h2 className="font-serif text-3xl font-bold text-primary md:text-4xl">บทความในหมวดนี้</h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-serif text-3xl font-bold text-primary md:text-4xl">
+              {category.articleCategoryKey ? 'บทความในหมวดนี้' : 'บทความแนะนำ'}
+            </h2>
+            <Link
+              href="/th/articles"
+              className="inline-flex items-center gap-2 rounded-sm text-sm font-bold text-primary transition-colors hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              ดูบทความทั้งหมด
+            </Link>
+          </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {legalArticles.slice(0, 6).map((article) => (
+            {categoryArticles.map((article) => (
               <ArticleCard key={article.slug} article={article} />
             ))}
           </div>

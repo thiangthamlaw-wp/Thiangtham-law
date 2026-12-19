@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
+import { LegalGuidesDirectory } from '@/components/legal-guides-directory'
 import { PageHero } from '@/components/page-hero'
 import { englishLegalArticles } from '@/lib/data/articles-en'
 
@@ -27,7 +28,9 @@ export default function EnglishLegalKnowledgePage() {
         description="General legal articles and practical guides to help you prepare documents, understand procedures, and ask focused questions before obtaining advice."
         crumbs={[{ href: '/en', label: 'Home' }, { label: 'Legal Knowledge' }]}
       />
-      <section className="py-14 md:py-20">
+      <LegalGuidesDirectory locale="en" />
+
+      <section className="border-t border-border py-14 md:py-20">
         <Container>
           <div className="mb-12 rounded-2xl border border-gold/30 bg-secondary/50 p-6 md:p-8">
             <h2 className="font-serif text-2xl font-bold text-primary">Thai Statutes Database & Official Government Sources</h2>

@@ -5,6 +5,7 @@ import { ArticleCard } from '@/components/article-card'
 import { Container } from '@/components/container'
 import { CTASection } from '@/components/cta-section'
 import { GovernmentAgenciesDirectory } from '@/components/government-agencies-directory'
+import { LegalGuidesDirectory } from '@/components/legal-guides-directory'
 import { LegalStatutesExplorer } from '@/components/legal-statutes-explorer'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
@@ -41,6 +42,12 @@ export default function LegalKnowledgePage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <nav aria-label="ทางลัดในหน้ากฎหมายน่ารู้" className="flex flex-wrap gap-2">
               <a
+                href="#guides"
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-gold/50 hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                คู่มือประชาชน
+              </a>
+              <a
                 href="#statutes"
                 className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-gold/50 hover:text-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
@@ -66,7 +73,9 @@ export default function LegalKnowledgePage() {
         </Container>
       </section>
 
-      <section className="py-14 md:py-20">
+      <LegalGuidesDirectory locale="th" />
+
+      <section className="border-t border-border py-14 md:py-20">
         <Container>
           <LegalStatutesExplorer />
         </Container>

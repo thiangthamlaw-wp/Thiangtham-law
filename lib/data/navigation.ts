@@ -161,25 +161,25 @@ export const articleCategoryLinks = legalKnowledgeMenuGroups.flatMap((group) => 
 
 export const articleMenuGroups: NavigationMenuGroup[] = [
   {
-    title: 'หมวดบทความ',
-    titleEn: 'Article Categories',
+    title: 'หมวดกฎหมาย',
+    titleEn: 'Legal Categories',
     links: [
       { label: 'ฐานข้อมูลข้อบัญญัติกฎหมาย', labelEn: 'Statutes Database', href: '/legal-knowledge#statutes' },
-      { label: 'กฎหมายแพ่ง', labelEn: 'Civil Law', href: '/articles?category=civil' },
-      { label: 'กฎหมายอาญา', labelEn: 'Criminal Law', href: '/articles?category=criminal' },
-      { label: 'กฎหมายครอบครัว', labelEn: 'Family Law', href: '/articles?category=family' },
-      { label: 'กฎหมายมรดก', labelEn: 'Inheritance Law', href: '/articles?category=inheritance' },
-      { label: 'กฎหมายที่ดิน', labelEn: 'Land Law', href: '/articles?category=land' },
+      { label: 'กฎหมายแพ่ง', labelEn: 'Civil Law', href: '/legal-knowledge/civil-law' },
+      { label: 'กฎหมายอาญา', labelEn: 'Criminal Law', href: '/legal-knowledge/criminal-law' },
+      { label: 'กฎหมายครอบครัว', labelEn: 'Family Law', href: '/legal-knowledge/family-law' },
+      { label: 'กฎหมายมรดก', labelEn: 'Inheritance Law', href: '/legal-knowledge/inheritance-law' },
+      { label: 'กฎหมายที่ดิน', labelEn: 'Land Law', href: '/legal-knowledge/land-law' },
     ],
   },
   {
     title: 'คู่มือประชาชน',
     titleEn: 'Public Guides',
     links: [
-      { label: 'คู่มือว่าจ้างทนาย', labelEn: 'Guide to Hiring a Lawyer', href: '/articles?category=lawyer-guide' },
-      { label: 'สัญญาและธุรกิจ', labelEn: 'Contracts and Business', href: '/articles?category=contracts' },
-      { label: 'กฎหมายเช็ค', labelEn: 'Cheque Law', href: '/articles?category=cheque' },
-      { label: 'กฎหมายแรงงาน', labelEn: 'Labor Law', href: '/articles?category=labor' },
+      { label: 'คู่มือว่าจ้างทนาย', labelEn: 'Guide to Hiring a Lawyer', href: '/legal-knowledge/hiring-lawyer' },
+      { label: 'สัญญาและธุรกิจ', labelEn: 'Contracts and Business', href: '/legal-knowledge/contracts' },
+      { label: 'กฎหมายเช็ค', labelEn: 'Cheque Law', href: '/legal-knowledge/cheque' },
+      { label: 'กฎหมายแรงงาน', labelEn: 'Labor Law', href: '/legal-knowledge/labor' },
     ],
   },
 ]

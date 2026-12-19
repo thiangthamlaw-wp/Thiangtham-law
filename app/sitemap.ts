@@ -4,6 +4,7 @@ import { serviceRouteSlugs } from '@/lib/data/services'
 import { legalArticles } from '@/lib/data/articles'
 import { englishLegalArticles } from '@/lib/data/articles-en'
 import { dikaKnowledge } from '@/lib/data/dika-knowledge'
+import { legalKnowledgeRouteSlugs } from '@/lib/data/legal-guides'
 
 const baseUrl = 'https://www.thiangthamlaw.com'
 
@@ -75,7 +76,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     thDynamicPaths.push({ path: `/th/articles/${article.slug}`, priority: 0.6, changeFrequency: 'monthly' })
   })
 
-  // 4. Dika knowledge base (100 entries)
+  // 4. Legal knowledge categories and public guides
+  legalKnowledgeRouteSlugs.forEach((slug) => {
+    thDynamicPaths.push({ path: `/th/legal-knowledge/${slug}`, priority: 0.65, changeFrequency: 'monthly' })
+    enDynamicPaths.push({ path: `/en/legal-knowledge/${slug}`, priority: 0.5, changeFrequency: 'monthly' })
+  })
+
+  // 5. Dika knowledge base (100 entries)
   dikaKnowledge.forEach((entry) => {
     thDynamicPaths.push({ path: `/th/dika/${entry.slug}`, priority: 0.6, changeFrequency: 'monthly' })
   })
