@@ -105,7 +105,7 @@ function BrandingHeader({
             className="size-16 shrink-0 object-contain sm:size-[4.5rem]"
           />
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-serif text-lg font-bold text-primary sm:text-2xl lg:text-3xl">
+            <span className="block truncate py-0.5 font-serif text-lg font-bold leading-normal text-primary sm:text-2xl lg:text-3xl">
               {t(officeInfo.name, officeInfo.englishName)}
             </span>
             <span className="mt-1 block truncate text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-gold-ink sm:text-xs">
